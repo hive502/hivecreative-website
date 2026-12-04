@@ -82,7 +82,7 @@
   margin: .4rem 0 .65rem;
   font-size: clamp(1.6rem, 3.2vw, 2.75rem);
   font-weight: 800;
-  letter-spacing: -.045em;
+  letter-spacing: var(--tracking-display);
   line-height: 1.1;
 }
 .details p { line-height: 1.6; }

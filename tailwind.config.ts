@@ -32,8 +32,8 @@ const config: Config = {
       },
       fontFamily: {
         // Wired to the CSS variable exposed by next/font/google in app/[locale]/layout.tsx
-        sans: ['var(--font-nunito)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['Georgia', '"Times New Roman"', 'serif'],
+        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-accent)', 'Georgia', '"Times New Roman"', 'serif'],
       },
     },
   },

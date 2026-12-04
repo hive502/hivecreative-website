@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Nunito } from 'next/font/google';
+import { Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, unstable_setRequestLocale } from 'next-intl/server';
@@ -11,23 +11,36 @@ import { site, src } from '@/lib/assets';
 import { locales, isLocale, type Locale } from '@/i18n';
 
 /**
- * Nunito, a rounded geometric sans that reads friendly without losing authority.
+ * Type pairing: Plus Jakarta Sans + Instrument Serif italic.
  *
- * Only three weights are loaded, which is deliberate: every extra weight is another
- * font file on the critical path.
+ * Plus Jakarta Sans is a modern geometric grotesk: crisp at display sizes, calm in body
+ * copy, with full Latin Extended so every Spanish accent (á é í ó ú ñ ü ¿ ¡) is drawn
+ * by the font, not faked. Instrument Serif italic is the editorial accent for the
+ * <em> words in headings and the logo, replacing Georgia.
+ *
+ * Only the weights in use are loaded; every extra weight is another file on the
+ * critical path.
  *   400 body copy
  *   500 supporting labels and captions
  *   700 buttons and card titles
  *   800 display headings (font-extrabold)
- * 800 is loaded because the headings genuinely use it. Without it the browser fakes
- * the weight and large type looks smeared. Nothing uses 600, so font-semibold would
- * be synthesised: add the weight here first if you ever need it.
+ * Nothing uses 600, so font-semibold would be synthesised: add the weight here first.
+ * next/font downloads both families at build time and serves them from /_next, so the
+ * static export makes no request to Google at runtime.
  */
-const nunito = Nunito({
-  subsets: ['latin'],
+const sans = Plus_Jakarta_Sans({
+  subsets: ['latin', 'latin-ext'],
   display: 'swap',
   weight: ['400', '500', '700', '800'],
-  variable: '--font-nunito',
+  variable: '--font-sans',
+});
+
+const serif = Instrument_Serif({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  weight: '400',
+  style: 'italic',
+  variable: '--font-accent',
 });
 
 /** Prerender both locales at build time. Required by output: 'export'. */
@@ -80,7 +93,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={nunito.variable}>
+    <html lang={locale} className={`${sans.variable} ${serif.variable}`}>
       <body className="font-sans">
         <NextIntlClientProvider messages={messages}>
           <a

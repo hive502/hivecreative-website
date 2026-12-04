@@ -6,7 +6,8 @@
  * Hive Creative design tokens.
  *
  * One palette, one type scale, one set of radii for the whole site. Derived from the
- * bilingual assistant home (ink + warm paper + apricot, Georgia italic accent).
+ * bilingual assistant home (ink + warm paper + apricot,
+ * Plus Jakarta Sans with an Instrument Serif italic accent).
  * Tailwind colours in tailwind.config.ts and the CSS modules read these variables, so a
  * change here changes every page.
  */
@@ -48,8 +49,11 @@
   --section-y: clamp(3.5rem, 8vw, 7rem);
 
   /* Type */
-  --font-serif: Georgia, 'Times New Roman', serif;
-  --tracking-display: -0.06em;
+  /* --font-sans and --font-accent are set by next/font in app/[locale]/layout.tsx */
+  --font-serif: var(--font-accent), Georgia, 'Times New Roman', serif;
+  --tracking-hero: -0.045em;    /* hero h1 */
+  --tracking-display: -0.036em; /* section h2 */
+  --tracking-title: -0.02em;    /* card titles, h3 */
 }
 
 @layer base {
@@ -112,8 +116,8 @@
   .display {
     font-size: clamp(2.75rem, 6vw, 5.65rem);
     font-weight: 800;
-    letter-spacing: -0.065em;
-    line-height: 1.015;
+    letter-spacing: var(--tracking-hero);
+    line-height: 1.02;
   }
   .h2 {
     font-size: clamp(2.1rem, 5vw, 4.3rem);
@@ -125,6 +129,8 @@
   .h2 em {
     font-family: var(--font-serif);
     font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.01em;
     color: var(--clay);
   }
   .band-ink .display em,
@@ -134,7 +140,7 @@
   .h3 {
     font-size: 1.2rem;
     font-weight: 800;
-    letter-spacing: -0.01em;
+    letter-spacing: var(--tracking-title);
   }
   .intro {
     max-width: 38rem;

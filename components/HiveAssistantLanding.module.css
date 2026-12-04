@@ -20,8 +20,8 @@
   letter-spacing: var(--tracking-display);
   line-height: 1.015;
 }
-.hero h1 { margin: .9rem 0 1.25rem; font-size: clamp(2.75rem, 6vw, 5.65rem); letter-spacing: -.065em; }
-.hero h1 em { color: var(--apricot); font-family: var(--font-serif); font-weight: 400; }
+.hero h1 { margin: .9rem 0 1.25rem; font-size: clamp(2.75rem, 6vw, 5.65rem); letter-spacing: var(--tracking-hero); }
+.hero h1 em { color: var(--apricot); font-family: var(--font-serif); font-weight: 400; font-style: italic; letter-spacing: -.01em; }
 .lead { color: var(--on-ink-muted); font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.6; max-width: 32rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.65rem; }
 .demo {
@@ -72,10 +72,10 @@
 .process aside { align-self: start; background: var(--sand); border-radius: var(--radius-md); padding: 1.4rem; }
 .paper .label, .process aside .label { color: var(--clay); }
 .process aside h3 { margin-top: .4rem; }
-.inner h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: .35rem; }
+.inner h3 { font-size: 1.2rem; font-weight: 800; letter-spacing: var(--tracking-title); margin-bottom: .35rem; }
 .plans article { border: 1px solid var(--line-ink); border-radius: var(--radius-md); background: var(--ink-3); padding: clamp(1.25rem, 3vw, 2rem); }
 .plans article + article { background: var(--sand-2); color: var(--text); border-color: var(--sand-2); }
-.plans h3 { font-size: clamp(1.33rem, 3vw, 2.2rem); letter-spacing: -.03em; }
+.plans h3 { font-size: clamp(1.33rem, 3vw, 2.2rem); letter-spacing: var(--tracking-title); }
 .plans dl { display: flex; gap: 1.3rem; margin: 1rem 0; }
 .plans dd { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
 .plans a { margin-top: 1rem; }
