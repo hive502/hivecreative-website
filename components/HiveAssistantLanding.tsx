@@ -12,7 +12,7 @@ const words = {
     reviewAction: 'Simular revisión', escalate: 'Simular derivación',
     done: 'Revisión simulada. No se ha enviado ningún mensaje.', sentToTeam: 'Derivación simulada. El caso queda con el responsable.',
     sample: 'Ejemplo ficticio. La demo no se conecta a ninguna cuenta.',
-    process: 'Primero entendemos su negocio.', processIntro: 'Empezamos con un proceso, sus herramientas y las reglas de su equipo.',
+    processLabel: 'Cómo trabajamos', process: 'Primero entendemos su negocio.', processIntro: 'Empezamos con un proceso, sus herramientas y las reglas de su equipo.',
     steps: [
       ['Llamada de encaje', 'En 20 minutos identificamos una tarea que valga la pena mejorar.'],
       ['Cuestionario a medida', 'Revisamos volumen, canales, idiomas, responsables, excepciones y aprobaciones.'],
@@ -27,7 +27,7 @@ const words = {
     ],
     setup: 'Instalación', monthly: 'Al mes de soporte', total: 'Total de los primeros 3 meses', enquire: 'Consultar el plan',
     terms: 'Soporte obligatorio los primeros tres meses. Puede cancelar antes del siguiente cobro después del mínimo. Las plataformas y el consumo se pagan aparte. La instalación se cobra al aceptar y el soporte comienza al poner en marcha el asistente.',
-    services: 'También diseñamos y construimos', extras: [
+    servicesLabel: 'Servicios', services: 'También diseñamos y construimos', extras: [
       ['Sitios web desde $499 USD', 'Una web para explicar qué hace su negocio y facilitar el contacto. Si también necesita gestionar las consultas entrantes, podemos preparar una propuesta Web + IA.'],
       ['Apps para iPhone y Android', 'Diseño y desarrollo de aplicaciones móviles a medida para las tareas que quiere resolver.'],
       ['Contenido para redes', 'Imágenes y vídeos cortos por encargo, con formatos y alcance acordados en cada propuesta.'],
@@ -47,7 +47,7 @@ const words = {
     reviewAction: 'Simulate review', escalate: 'Simulate handoff',
     done: 'Review simulated. No message was sent.', sentToTeam: 'Handoff simulated. The case is ready for the person responsible.',
     sample: 'Fictional example. The demo does not connect to an account.',
-    process: 'First we understand your business.', processIntro: 'We start with one workflow, the tools you use and your team’s rules.',
+    processLabel: 'How we work', process: 'First we understand your business.', processIntro: 'We start with one workflow, the tools you use and your team’s rules.',
     steps: [
       ['Free introductory call', 'In 20 minutes we identify a task worth improving.'],
       ['Tailored questionnaire', 'We review volume, channels, languages, responsibilities, exceptions and approvals.'],
@@ -62,7 +62,7 @@ const words = {
     ],
     setup: 'Setup', monthly: 'Monthly support', total: 'Total for the first 3 months', enquire: 'Ask about this plan',
     terms: 'Support is required for the first three months. You can cancel before the next charge after that. Platforms and usage are billed separately. Setup is charged when you accept, and support starts at launch.',
-    services: 'We also design and build', extras: [
+    servicesLabel: 'Services', services: 'We also design and build', extras: [
       ['Websites from $499 USD', 'A website that explains what your business does and makes it easy to get in touch. If you also need to manage enquiries, we can scope a website and AI project.'],
       ['iPhone and Android apps', 'Custom mobile app design and development for the jobs you want to make easier.'],
       ['Social content', 'Commissioned images and short videos, with formats and scope agreed in each proposal.'],
@@ -129,6 +129,7 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
 
       <section className={styles.paper} id="process">
         <div className={styles.inner}>
+          <span className={styles.label}>{t.processLabel}</span>
           <h2>{t.process}</h2>
           <p className={styles.intro}>{t.processIntro}</p>
           <div className={styles.process}>
@@ -161,6 +162,7 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
       </section>
       <section className={styles.paper} id="services">
         <div className={styles.inner}>
+          <span className={styles.label}>{t.servicesLabel}</span>
           <h2>{t.services}</h2>
           <div className={styles.services}>{t.extras.map(([name, description], index) => (
             <article key={name}>

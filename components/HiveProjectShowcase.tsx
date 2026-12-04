@@ -24,14 +24,14 @@ const projects = [
 
 const copy = {
   en: {
-    title: 'Selected work', tabs: 'Website projects', previous: 'Previous project', next: 'Next project',
+    label: 'Our work', title: 'Selected work', tabs: 'Website projects', previous: 'Previous project', next: 'Next project',
     app: 'Amipaw mobile app', appStatus: 'iPhone and Android · private testing',
     appBody: 'Pet profiles, reminders and everyday care logs, including meals and walks.',
     home: 'Amipaw test build: today’s care for the sample pet Biscuit',
     care: 'Amipaw test build: meals and walks for the sample pet',
   },
   es: {
-    title: 'Proyectos seleccionados', tabs: 'Proyectos web', previous: 'Proyecto anterior', next: 'Siguiente proyecto',
+    label: 'Nuestro trabajo', title: 'Proyectos seleccionados', tabs: 'Proyectos web', previous: 'Proyecto anterior', next: 'Siguiente proyecto',
     app: 'App móvil de Amipaw', appStatus: 'iPhone y Android · pruebas privadas',
     appBody: 'Fichas de mascotas, recordatorios y registros de cuidados como comidas y paseos.',
     home: 'Versión de prueba de Amipaw: cuidados de hoy para la mascota de ejemplo Biscuit',
@@ -66,7 +66,8 @@ export default function HiveProjectShowcase({ locale }: { locale: 'es' | 'en' })
   return (
     <section className={`band-cream section ${styles.work}`} id="work" aria-labelledby="project-showcase-heading">
       <div className="shell">
-        <h2 id="project-showcase-heading" className="h2">{t.title}</h2>
+        <p className="label">{t.label}</p>
+        <h2 id="project-showcase-heading" className="h2 mt-3">{t.title}</h2>
         <div className={styles.controls}>
           <div role="tablist" aria-label={t.tabs} className={styles.tabs}>
             {projects.map((item, index) => (
