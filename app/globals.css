@@ -56,7 +56,7 @@
   html {
     scroll-behavior: smooth;
     /* Offset for the sticky header when jumping to #anchors. */
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
