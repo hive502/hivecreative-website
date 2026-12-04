@@ -9,7 +9,7 @@
 }
 .heroInner {
   display: grid;
-  grid-template-columns: .88fr 1.12fr;
+  grid-template-columns: .95fr 1.05fr;
   align-items: center;
   gap: clamp(1.5rem, 6vw, 5rem);
   padding-block: clamp(3.25rem, 8vw, 7.5rem);
@@ -20,8 +20,14 @@
   letter-spacing: var(--tracking-display);
   line-height: 1.015;
 }
-.hero h1 { margin: .9rem 0 1.25rem; font-size: clamp(2.75rem, 6vw, 5.65rem); letter-spacing: var(--tracking-hero); }
-.hero h1 em { color: var(--apricot); font-family: var(--font-serif); font-weight: 400; font-style: italic; letter-spacing: -.01em; }
+/*
+ * Hero headline: two lines, each its own balanced block, so a wrap never leaves one
+ * word alone. Sized so each line fits the text column on desktop (Sora is the widest
+ * option) and wraps into even pairs on phones.
+ */
+.hero h1 { margin: .9rem 0 1.25rem; max-width: 13em; font-size: clamp(2.1rem, calc(min(93vw, 76rem) * .043), 4.25rem); line-height: 1.04; letter-spacing: var(--tracking-hero); }
+.line { display: block; text-wrap: balance; }
+.line + .line { margin-top: .04em; }
 .lead { color: var(--on-ink-muted); font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.6; max-width: 32rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.65rem; }
 .demo {
@@ -94,10 +100,15 @@
 .services a:hover { color: var(--clay); }
 @keyframes trace { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes swap { from { opacity: .62; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@media (max-width: 49rem) {
-  .heroInner, .process { grid-template-columns: 1fr; }
+@media (max-width: 56rem) {
+  .heroInner { grid-template-columns: 1fr; }
   .hero { --band-glow: radial-gradient(ellipse 90% 38% at 50% 72%, #efb5882e, transparent 70%); }
   .heroInner { padding-block: 2.5rem 3rem; }
+  /* Single column: size from the viewport so each sentence keeps to one line. */
+  .hero h1 { font-size: clamp(2rem, 8.6vw, 3.6rem); }
+}
+@media (max-width: 49rem) {
+  .process { grid-template-columns: 1fr; }
 }
 @media (max-width: 36rem) {
   .steps, .plans, .services { grid-template-columns: 1fr; }

@@ -93,7 +93,10 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
         <div className={styles.heroInner}>
           <div>
             <p className={styles.label}>{t.eyebrow}</p>
-            <h1 id="hive-hero-title">{t.first}<br /><em>{t.second}</em></h1>
+            <h1 id="hive-hero-title">
+              <span className={styles.line}>{t.first}</span>{' '}
+              <span className={`accent ${styles.line}`}>{t.second}</span>
+            </h1>
             <p className={styles.lead}>{t.lead}</p>
             <div className={styles.actions}>
               <a className="btn-primary" href="#contact">{t.call}</a>

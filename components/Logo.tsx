@@ -95,7 +95,7 @@ export default function Logo({
           className={`whitespace-nowrap lowercase leading-none tracking-tight ${textClassName}`}
         >
           <span className="font-extrabold">hive</span>{' '}
-          <em className="font-serif font-normal text-apricot">creative</em>
+          <span className="font-medium text-apricot">creative</span>
         </span>
       )}
     </span>
