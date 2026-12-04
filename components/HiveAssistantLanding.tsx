@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import styles from './HiveAssistantLanding.module.css';
 
 const words = {
@@ -81,15 +81,100 @@ const prices = [
   { setup: '$790', monthly: '$165', total: '$1,285' },
 ];
 
+/*
+ * Honeycomb network in the hero: cells of the band's hex tile (56 x 98, right-aligned in
+ * globals.css) light up one after another, joined by faint lines, like an automation
+ * connecting. Pure CSS animation, decorative, hidden from assistive tech, static under
+ * reduced motion. Centres follow the tile: (28 + 56i, 33.5 + 98j) and (56i, 82.5 + 98j),
+ * counted from the top-right corner of a 560 px wide box.
+ */
+const HEX_R = 32.6;
+const NETWORK: Array<[number, number]> = [
+  [532, 33.5], [504, 82.5], [476, 131.5], [420, 131.5], [392, 82.5], [336, 82.5], [364, 131.5], [448, 180.5], [504, 180.5],
+];
+const hexPath = ([x, y]: [number, number]) =>
+  `M${x} ${y - HEX_R}L${x + 28} ${y - HEX_R / 2}V${y + HEX_R / 2}L${x} ${y + HEX_R}L${x - 28} ${y + HEX_R / 2}V${y - HEX_R / 2}Z`;
+
+function HiveNetwork() {
+  return (
+    <svg className={styles.network} viewBox="0 0 560 240" aria-hidden="true" focusable="false">
+      {NETWORK.slice(1).map(([x, y], i) => (
+        <line key={`l${i}`} x1={NETWORK[i][0]} y1={NETWORK[i][1]} x2={x} y2={y}
+          style={{ animationDelay: `${i * 1.1 + 0.55}s` }} />
+      ))}
+      {NETWORK.map((c, i) => (
+        <path key={`c${i}`} d={hexPath(c)} style={{ animationDelay: `${i * 1.1}s` }} />
+      ))}
+    </svg>
+  );
+}
+
+/** Demo autoplay timing: each stage of the flow, then a longer hold before the next case. */
+const STEP_MS = 1900;
+const HOLD_MS = 3200;
+
 export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }) {
   const [scenario, setScenario] = useState(0);
   const [reviewed, setReviewed] = useState(false);
+  // Autoplay: off until mounted (server HTML shows the whole flow), never for reduced
+  // motion, and off for good once the visitor picks a tab or presses the action.
+  const [auto, setAuto] = useState(false);
+  const [stage, setStage] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const demoRef = useRef<HTMLElement>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const t = words[locale];
   const selected = t.cases[scenario];
   const issue = scenario === 2;
+  const playing = auto && !hovered && !focused && visible;
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches) return;
+    setAuto(true);
+    const stopOnReduce = () => { if (reduce.matches) setAuto(false); };
+    reduce.addEventListener('change', stopOnReduce);
+    return () => reduce.removeEventListener('change', stopOnReduce);
+  }, []);
+
+  // Pause while the tab is hidden or the demo is off screen.
+  useEffect(() => {
+    if (!auto) return;
+    const el = demoRef.current;
+    let onScreen = true;
+    const update = () => setVisible(onScreen && document.visibilityState === 'visible');
+    const io = el && 'IntersectionObserver' in window
+      ? new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); })
+      : null;
+    if (io && el) io.observe(el);
+    document.addEventListener('visibilitychange', update);
+    return () => { io?.disconnect(); document.removeEventListener('visibilitychange', update); };
+  }, [auto]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setTimeout(() => {
+      if (stage < 2) setStage(stage + 1);
+      else { setStage(0); setScenario((scenario + 1) % t.cases.length); }
+    }, stage < 2 ? STEP_MS : HOLD_MS);
+    return () => window.clearTimeout(id);
+  }, [playing, stage, scenario, t.cases.length]);
+
+  const pick = (index: number) => { setAuto(false); setScenario(index); setReviewed(false); };
+  const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = t.cases.length - 1;
+    const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    pick(next);
+    tabRefs.current[next]?.focus();
+  };
   return (
     <>
       <section className={`band-ink ${styles.hero}`} aria-labelledby="hive-hero-title">
+        <HiveNetwork />
         <div className={styles.heroInner}>
           <div>
             <p className={styles.label}>{t.eyebrow}</p>
@@ -103,28 +188,34 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
               <a className="btn-secondary" href="#demo">{t.demoLink}</a>
             </div>
           </div>
-          <section className={styles.demo} id="demo" aria-labelledby="hive-demo-title">
+          <section className={styles.demo} id="demo" aria-labelledby="hive-demo-title" ref={demoRef}
+            onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+            onFocus={() => setFocused(true)}
+            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}>
             <header><h2 id="hive-demo-title">{t.demo}</h2><span>{t.fictional}</span></header>
-            <div role="group" aria-label={t.demo} className={styles.tabs}>
+            <div role="tablist" aria-label={t.demo} className={styles.tabs}>
               {t.cases.map(([label], index) => (
-                <button key={label} type="button" aria-pressed={scenario === index}
-                  onClick={() => { setScenario(index); setReviewed(false); }}>{label}</button>
+                <button key={label} type="button" role="tab" id={`hive-demo-tab-${index}`}
+                  aria-selected={scenario === index} aria-controls="hive-demo-panel"
+                  tabIndex={scenario === index ? 0 : -1}
+                  ref={(el) => { tabRefs.current[index] = el; }}
+                  onClick={() => pick(index)} onKeyDown={(event) => onTabKey(event, index)}>{label}</button>
               ))}
             </div>
-            <div className={styles.flow}>
-              <div className={styles.cards} key={scenario}>
-                <article><h3>{t.received}</h3><p>{selected[1]}</p></article>
-                <article><h3>{t.draft}</h3><span>{selected[2]}</span><p>{selected[3]}</p></article>
-                <article>
+            <div className={styles.flow} role="tabpanel" id="hive-demo-panel" aria-labelledby={`hive-demo-tab-${scenario}`}>
+              <div className={styles.cards} key={scenario} data-auto={auto || undefined} data-stage={stage}>
+                <article data-on={!auto || stage === 0}><h3>{t.received}</h3><p>{selected[1]}</p></article>
+                <article data-on={!auto || stage === 1}><h3>{t.draft}</h3><span>{selected[2]}</span><p>{selected[3]}</p></article>
+                <article data-on={!auto || stage === 2}>
                   <h3>{t.review}</h3>
                   <p>{reviewed ? (issue ? t.sentToTeam : t.done) : selected[4]}</p>
-                  <button type="button" aria-disabled={reviewed} onClick={() => setReviewed(true)}>
+                  <button type="button" aria-disabled={reviewed} onClick={() => { setAuto(false); setReviewed(true); }}>
                     {issue ? t.escalate : t.reviewAction}
                   </button>
                 </article>
               </div>
             </div>
-            <span className="sr-only" role="status">{reviewed ? (issue ? t.sentToTeam : t.done) : selected[2]}</span>
+            <span className="sr-only" role="status">{auto ? '' : reviewed ? (issue ? t.sentToTeam : t.done) : selected[2]}</span>
             <p className={styles.note}>{t.sample}</p>
           </section>
         </div>

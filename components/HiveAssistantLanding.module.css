@@ -2,7 +2,21 @@
 /* Backgrounds for the dark bands come from .band-ink in globals.css. */
 .hero, .planBand { color: var(--on-ink); }
 /* Soft apricot glow behind the demo card (static, no motion). */
-.hero { --band-glow: radial-gradient(ellipse 58% 78% at 72% 50%, #efb58840, transparent 72%); }
+.hero { --band-glow: radial-gradient(ellipse 58% 78% at 72% 50%, #efb58840, transparent 72%); position: relative; overflow: clip; }
+/*
+ * Honeycomb network (HiveNetwork in the component): a 560 px box pinned to the top-right,
+ * the same corner the hex tile is aligned to, so each lit cell sits exactly on the
+ * pattern. Cells and links pulse in sequence at low opacity; opacity only.
+ */
+.network {
+  position: absolute; top: 0; right: 0; width: 560px; height: 240px;
+  pointer-events: none; overflow: visible;
+}
+.network path { fill: var(--apricot); stroke: var(--apricot); stroke-width: 1; opacity: 0; animation: cell 9.9s ease-in-out infinite; }
+.network line { stroke: var(--apricot); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0; animation: link 9.9s ease-in-out infinite; }
+@keyframes cell { 0%, 100% { opacity: 0; } 9% { opacity: .11; } 24% { opacity: .035; } 60% { opacity: 0; } }
+@keyframes link { 0%, 100% { opacity: 0; } 8% { opacity: .32; } 30% { opacity: 0; } }
+.heroInner { position: relative; }
 .heroInner, .inner {
   width: var(--shell);
   margin-inline: auto;
@@ -44,7 +58,7 @@
 .demo header span { color: var(--apricot); border: 1px solid #8f735f; padding: .26rem .46rem; border-radius: var(--radius-sm); font-size: .8rem; }
 .tabs { display: flex; flex-wrap: wrap; gap: .38rem; margin-bottom: .8rem; }
 .tabs button { padding: .4rem .55rem; min-height: 2.65rem; border: 1px solid var(--line-ink); border-radius: var(--radius-sm); background: var(--ink); font-size: .875rem; }
-.tabs button[aria-pressed='true'] { background: var(--apricot); color: var(--apricot-ink); font-weight: 800; border-color: var(--apricot); }
+.tabs button[aria-selected='true'] { background: var(--apricot); color: var(--apricot-ink); font-weight: 800; border-color: var(--apricot); }
 .flow { position: relative; isolation: isolate; }
 .flow::before {
   content: '';
@@ -57,10 +71,23 @@
 }
 .cards { display: grid; gap: .7rem; animation: swap .22s ease-out; }
 .cards article {
+  position: relative;
   border-radius: var(--radius-md); border: 1px solid var(--line-ink); background: var(--ink-4); padding: .8rem .95rem; min-width: 0;
 }
 .cards article:nth-child(2) { margin-left: clamp(.4rem, 2vw, 1.6rem); background: var(--paper); color: var(--text); }
 .cards article:nth-child(3) { margin-left: clamp(.7rem, 4vw, 3.1rem); border-color: #ad8062; }
+/*
+ * Autoplay: the active stage of the flow gets an apricot ring that fades in (opacity on a
+ * pseudo-element), the others stay fully readable. Static when autoplay is off.
+ */
+.cards article::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  border: 1.5px solid var(--apricot); box-shadow: 0 0 1.4rem -.3rem #efb58866;
+  opacity: 0; transition: opacity .6s ease;
+}
+.cards[data-auto] article[data-on='true']::after { opacity: 1; }
+.cards[data-auto] article[data-on='true'] { animation: lift .6s ease-out; }
+@keyframes lift { from { transform: translateY(3px); } to { transform: none; } }
 .cards h3 { font-size: 1rem; font-weight: 800; }
 .cards p { margin-top: .24rem; font-size: .93rem; }
 .cards article span { display: inline-block; color: var(--clay); background: var(--sand); border-radius: var(--radius-sm); font-size: .76rem; padding: .12rem .3rem; margin-top: .18rem; }
@@ -104,6 +131,7 @@
   .heroInner { grid-template-columns: 1fr; }
   .hero { --band-glow: radial-gradient(ellipse 90% 38% at 50% 72%, #efb5882e, transparent 70%); }
   .heroInner { padding-block: 2.5rem 3rem; }
+  .network { opacity: .7; }
   /* Single column: size from the viewport so each sentence keeps to one line. */
   .hero h1 { font-size: clamp(2rem, 8.6vw, 3.6rem); }
 }
@@ -111,8 +139,11 @@
   .process { grid-template-columns: 1fr; }
 }
 @media (max-width: 36rem) {
+  .network { display: none; }
   .steps, .plans, .services { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flow::before, .cards { animation: none; }
+  .flow::before, .cards, .cards article, .network path, .network line { animation: none; }
+  .network { display: none; }
+  .cards article::after { transition: none; }
 }
