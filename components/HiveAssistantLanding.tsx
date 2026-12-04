@@ -26,7 +26,8 @@ const words = {
       ['Asistente personal', 'Configure su Dot de ChatGPT para organizar correo, pendientes y un proyecto activo.'],
       ['Equipo de asistentes', 'Configure especialistas con Grok Bot para tareas de ventas, operaciones u otros procesos definidos con su negocio.'],
     ],
-    setup: 'Instalación', monthly: 'Al mes de soporte', total: 'Total de los primeros 3 meses', enquire: 'Consultar el plan',
+    setup: 'Instalación', monthly: 'Al mes de soporte', total: 'Total de los primeros 3 meses', enquire: 'Consultar',
+    checkout: ['Empezar con Personal Assistant', 'Empezar con Assistant Team'], assessmentCta: 'Reservar diagnóstico ($129)',
     terms: 'Soporte obligatorio los primeros tres meses. Puede cancelar antes del siguiente cobro después del mínimo. Las plataformas y el consumo se pagan aparte. La instalación se cobra al aceptar y el soporte comienza al poner en marcha el asistente.',
     servicesLabel: 'Servicios', services: 'También diseñamos y construimos', extras: [
       ['Sitios web desde $499 USD', 'Una web para explicar qué hace su negocio y facilitar el contacto. Si también necesita gestionar las consultas entrantes, podemos preparar una propuesta Web + IA.'],
@@ -62,7 +63,8 @@ const words = {
       ['Personal assistant', 'Set up your ChatGPT Dot to organise email, to-dos and one active project.'],
       ['Team of assistants', 'Set up Grok Bot specialists for sales, operations or other tasks agreed with your business.'],
     ],
-    setup: 'Setup', monthly: 'Monthly support', total: 'Total for the first 3 months', enquire: 'Ask about this plan',
+    setup: 'Setup', monthly: 'Monthly support', total: 'Total for the first 3 months', enquire: 'Ask a question',
+    checkout: ['Start with Personal Assistant', 'Start with Assistant Team'], assessmentCta: 'Book the assessment ($129)',
     terms: 'Support is required for the first three months. You can cancel before the next charge after that. Platforms and usage are billed separately. Setup is charged when you accept, and support starts at launch.',
     servicesLabel: 'Services', services: 'We also design and build', extras: [
       ['Websites from $499 USD', 'A website that explains what your business does and makes it easy to get in touch. If you also need to manage enquiries, we can scope a website and AI project.'],
@@ -79,9 +81,11 @@ const words = {
 };
 
 const prices = [
-  { setup: '$390', monthly: '$75', total: '$615' },
-  { setup: '$790', monthly: '$165', total: '$1,285' },
+  { setup: '$390', monthly: '$75', total: '$615', checkout: 'https://buy.stripe.com/4gMfZi0pF8Ij18TdJ11kA07' },
+  { setup: '$790', monthly: '$165', total: '$1,285', checkout: 'https://buy.stripe.com/aFa00k2xNf6Hg3NcEX1kA08' },
 ];
+
+const assessmentCheckout = 'https://buy.stripe.com/3cIbJ2b4j8Ij9Fp5cv1kA06';
 
 /*
  * Hero backdrop (Higgsfield visual A): a still of an apricot-lit honeycomb network, and on
@@ -248,7 +252,7 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
                   <img src="/visuals/how-we-work-ai-drafts-human-approves-1600.webp" alt={t.processArtAlt} width={1600} height={1067} loading="lazy" decoding="async" />
                 </picture>
               </figure>
-              <aside><span className={styles.label}>{t.optional}</span><h3>{t.assessment}</h3><p>{t.assessmentBody}</p></aside>
+              <aside><span className={styles.label}>{t.optional}</span><h3>{t.assessment}</h3><p>{t.assessmentBody}</p><a className="btn-primary" href={assessmentCheckout} target="_blank" rel="noopener noreferrer">{t.assessmentCta}</a></aside>
             </div>
           </div>
         </div>
@@ -267,7 +271,10 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
                 <div><dt>{t.monthly}</dt><dd>{prices[index].monthly}</dd></div>
               </dl>
               <p><strong>{prices[index].total}</strong> · {t.total}</p>
-              <a className={index === 0 ? 'btn-primary' : 'btn-dark'} href="#contact">{t.enquire}</a>
+              <div className={styles.planActions}>
+                <a className={index === 0 ? 'btn-primary' : 'btn-dark'} href={prices[index].checkout} target="_blank" rel="noopener noreferrer">{t.checkout[index]}</a>
+                <a className="text-link" href="#contact">{t.enquire}</a>
+              </div>
             </article>
           ))}</div>
           <p className={styles.terms}>{t.terms}</p>

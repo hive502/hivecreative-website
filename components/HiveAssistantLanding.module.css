@@ -148,7 +148,10 @@
 .plans h3 { font-size: clamp(1.33rem, 3vw, 2.2rem); letter-spacing: var(--tracking-title); }
 .plans dl { display: flex; gap: 1.3rem; margin: 1rem 0; }
 .plans dd { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
-.plans a { margin-top: 1rem; }
+.planActions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1rem; }
+.planActions :global(.text-link) { font-size: .95rem; }
+.plans article:first-child .planActions :global(.text-link):hover { color: var(--apricot); }
+.process aside a { margin-top: 1rem; }
 .terms { margin-top: 1.25rem; font-size: .9rem; line-height: 1.55; color: var(--on-ink-muted); max-width: 52rem; }
 .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; margin-top: 2rem; }
 .services article { border-top: 1px solid var(--line); padding-top: .9rem; }
