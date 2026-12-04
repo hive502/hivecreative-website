@@ -20,8 +20,8 @@ type FaqAccordionProps = {
  * Accessible FAQ accordion.
  *
  * Buttons carry aria-expanded / aria-controls, panels are labelled by their trigger,
- * and collapsed panels are removed from the a11y tree via `hidden`. The grid-rows
- * trick animates height without needing a measured pixel value.
+ * and collapsed panels are removed from the a11y tree via `hidden`. Styled with
+ * hairline dividers to match the process and services lists.
  */
 export default function FaqAccordion({
   items,
@@ -40,14 +40,14 @@ export default function FaqAccordion({
   };
 
   return (
-    <div className="divide-y divide-brand-navy/10 overflow-hidden rounded-2xl border border-brand-navy/10 bg-white shadow-soft">
+    <div className="border-b border-line">
       {items.map((item, index) => {
         const isOpen = open.includes(index);
         const triggerId = `${baseId}-trigger-${index}`;
         const panelId = `${baseId}-panel-${index}`;
 
         return (
-          <div key={item.question} className={isOpen ? 'bg-brand-bg/60' : 'bg-white'}>
+          <div key={item.question} className="border-t border-line">
             <h3>
               <button
                 type="button"
@@ -55,24 +55,16 @@ export default function FaqAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(index)}
-                className="flex w-full items-center justify-between gap-6 px-6 py-6 text-left
-                           transition-colors hover:bg-brand-navy-tint/50 focus-visible:outline
-                           focus-visible:outline-2 focus-visible:-outline-offset-2
-                           focus-visible:outline-brand-tangerine sm:px-8"
+                className="group flex w-full items-center justify-between gap-6 py-6 text-left"
               >
-                <span className="text-base font-bold leading-snug text-brand-navy sm:text-lg">
+                <span className="text-lg font-extrabold leading-snug tracking-[-0.01em] transition-colors group-hover:text-clay sm:text-xl">
                   {item.question}
                 </span>
                 <span
-                  className={[
-                    'flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300',
-                    isOpen
-                      ? 'bg-brand-tangerine text-white rotate-180'
-                      : 'bg-brand-tangerine-tint text-brand-tangerine',
-                  ].join(' ')}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-line text-clay"
                   aria-hidden
                 >
-                  {isOpen ? <Minus className="h-4 w-4 stroke-[3]" /> : <Plus className="h-4 w-4 stroke-[3]" />}
+                  {isOpen ? <Minus className="h-4 w-4 stroke-[2.5]" /> : <Plus className="h-4 w-4 stroke-[2.5]" />}
                 </span>
               </button>
             </h3>
@@ -82,9 +74,9 @@ export default function FaqAccordion({
               role="region"
               aria-labelledby={triggerId}
               hidden={!isOpen}
-              className="px-6 pb-7 sm:px-8"
+              className="pb-7"
             >
-              <p className="max-w-2xl text-[0.975rem] leading-relaxed text-brand-navy/70">
+              <p className="max-w-2xl leading-relaxed text-text-muted">
                 {item.answer}
               </p>
             </div>

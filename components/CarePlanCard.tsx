@@ -1,4 +1,4 @@
-import { Check, ShieldCheck } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 export type CarePlanCardProps = {
   name: string;
@@ -20,10 +20,8 @@ export type CarePlanCardProps = {
 };
 
 /**
- * Recurring care plan card. Visually distinct from PricingCard: navy-filled when
- * featured, calmer overall, with the monthly figure leading and the annual saving as a
- * supporting chip. This is a retention product, not an impulse purchase, so it reads
- * reassuring rather than loud.
+ * Recurring Care Plan card, sitting on the paper band. Cream card by default, ink card
+ * for the recommended plan. Same structure and type scale as PricingCard.
  */
 export default function CarePlanCard({
   name,
@@ -39,110 +37,47 @@ export default function CarePlanCard({
   featured = false,
   checkoutUrl,
 }: CarePlanCardProps) {
-  const ctaClass = featured
-    ? 'btn-primary w-full'
-    : 'btn-secondary w-full hover:border-brand-tangerine/40';
-  const ctaLabel = `${chooseLabel} ${name}`;
+  const href = checkoutUrl ?? '#contact';
+  const external = checkoutUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+  const muted = featured ? 'text-on-ink-muted' : 'text-text-muted';
 
   return (
-    <div
+    <article
       className={[
-        'relative flex h-full flex-col rounded-2xl p-8 transition-all duration-300',
-        featured
-          ? 'bg-navy-fade text-white shadow-lift ring-2 ring-brand-tangerine lg:-mt-4 lg:mb-4 lg:p-10'
-          : 'border border-brand-navy/10 bg-white shadow-soft hover:-translate-y-2 hover:border-brand-navy/20 hover:shadow-xl',
+        'flex h-full flex-col rounded-md border p-6 sm:p-8',
+        featured ? 'border-ink bg-ink text-on-ink' : 'border-line bg-cream text-text',
       ].join(' ')}
     >
-      {badge && (
-        <span
-          className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-orange-fade px-4 py-1.5
-                     text-[0.7rem] font-bold uppercase tracking-[0.12em] text-white shadow-cta"
-        >
-          {badge}
-        </span>
-      )}
-
-      <div className="flex items-center gap-2.5">
-        <ShieldCheck
-          className={`h-5 w-5 ${featured ? 'text-brand-tangerine-light' : 'text-brand-tangerine'}`}
-          aria-hidden
-        />
-        <h3 className={`text-xl font-bold tracking-tight ${featured ? 'text-white' : 'text-brand-navy'}`}>
-          {name}
-        </h3>
+      <div className="flex min-h-[1.75rem] items-center justify-between gap-3">
+        <h3 className="text-[1.6rem] font-extrabold tracking-[-0.03em]">{name}</h3>
+        {badge && <span className="tag">{badge}</span>}
       </div>
+      <p className={`mt-2 min-h-[3rem] leading-snug ${muted}`}>{tagline}</p>
 
-      <p
-        className={`mt-2 min-h-[2.75rem] text-[0.95rem] leading-snug ${
-          featured ? 'text-white/70' : 'text-brand-navy/60'
-        }`}
-      >
-        {tagline}
+      <p className="mt-6 flex items-baseline gap-1.5">
+        <span className="text-[2.75rem] font-extrabold leading-none tracking-[-0.04em]">{monthly}</span>
+        <span className={`font-bold ${muted}`}>{perMonth}</span>
+      </p>
+      <p className={`mt-3 text-sm ${muted}`}>
+        {orLabel} <strong className={featured ? 'text-on-ink' : 'text-text'}>{yearly}</strong>
+        <span className={`ml-2 font-bold ${featured ? 'text-apricot' : 'text-clay'}`}>{saving}</span>
       </p>
 
-      <p className="mt-5 flex items-baseline gap-1.5">
-        <span className={`text-5xl font-bold tracking-tight ${featured ? 'text-white' : 'text-brand-navy'}`}>
-          {monthly}
-        </span>
-        <span className={`text-base font-bold ${featured ? 'text-white/60' : 'text-brand-navy/50'}`}>
-          {perMonth}
-        </span>
-      </p>
-
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className={`text-sm font-bold ${featured ? 'text-white/70' : 'text-brand-navy/60'}`}>
-          {orLabel} {yearly}
-        </span>
-        <span
-          className={[
-            'rounded-full px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider',
-            featured
-              ? 'bg-brand-tangerine text-white'
-              : 'bg-brand-tangerine-tint text-brand-tangerine-dark',
-          ].join(' ')}
-        >
-          {saving}
-        </span>
-      </div>
-
-      <ul
-        className={`my-7 flex-1 space-y-4 border-t pt-7 ${
-          featured ? 'border-white/15' : 'border-brand-navy/10'
-        }`}
-      >
+      <ul className={`my-7 flex-1 space-y-3 border-t pt-6 ${featured ? 'border-line-ink' : 'border-line'}`}>
         {features.map((feature) => (
           <li key={feature} className="flex items-start gap-3">
-            <span
-              className={[
-                'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full',
-                featured ? 'bg-brand-tangerine' : 'bg-brand-tangerine-tint',
-              ].join(' ')}
+            <Check
+              className={`mt-0.5 h-4 w-4 shrink-0 stroke-[2.5] ${featured ? 'text-apricot' : 'text-clay'}`}
               aria-hidden
-            >
-              <Check
-                className={`h-3 w-3 stroke-[3.5] ${featured ? 'text-white' : 'text-brand-tangerine'}`}
-              />
-            </span>
-            <span
-              className={`text-[0.95rem] font-medium leading-snug ${
-                featured ? 'text-white/85' : 'text-brand-navy/80'
-              }`}
-            >
-              {feature}
-            </span>
+            />
+            <span className="leading-snug">{feature}</span>
           </li>
         ))}
       </ul>
 
-      {checkoutUrl ? (
-        <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className={ctaClass}>
-          {ctaLabel}
-        </a>
-      ) : (
-        <a href="#contact" className={ctaClass}>
-          {ctaLabel}
-        </a>
-      )}
-    </div>
+      <a href={href} {...external} className={featured ? 'btn-primary w-full' : 'btn-secondary w-full'}>
+        {chooseLabel} {name}
+      </a>
+    </article>
   );
 }

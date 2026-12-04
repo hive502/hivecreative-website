@@ -1,9 +1,5 @@
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { unstable_setRequestLocale } from 'next-intl/server';
-import {
-  ArrowRight,
-} from 'lucide-react';
 
 import HiveAssistantLanding from '@/components/HiveAssistantLanding';
 import HiveProjectShowcase from '@/components/HiveProjectShowcase';
@@ -11,10 +7,9 @@ import SectionHeading from '@/components/SectionHeading';
 import PricingCard from '@/components/PricingCard';
 import CarePlanCard from '@/components/CarePlanCard';
 import FaqAccordion from '@/components/FaqAccordion';
-import { photos, site } from '@/lib/assets';
+import { site } from '@/lib/assets';
 import { BUILD_CHECKOUT_URLS, CARE_CHECKOUT_URLS } from '@/lib/stripe';
 import { locales, type Locale } from '@/i18n';
-
 
 /** Types for the arrays pulled out of the message bundle with t.raw(). */
 type BuildPlan = { name: string; price: string; tagline: string; features: string[]; cta: string };
@@ -45,15 +40,17 @@ export default function HomePage({ params: { locale } }: { params: { locale: str
       <HiveAssistantLanding locale={locale === 'es' ? 'es' : 'en'} />
       <HiveProjectShowcase locale={locale === 'es' ? 'es' : 'en'} />
 
-      <section id="pricing" className="border-y border-brand-navy/10 bg-paper-fade py-24 md:py-32 lg:py-40">
-        <div className="container">
+      {/* Website builds: the web design offer, on the same ink band as the AI plans. */}
+      <section id="pricing" className="band-ink section" aria-labelledby="pricing-title">
+        <div className="shell">
           <SectionHeading
-            eyebrow={t('pricing.eyebrow')}
+            id="pricing-title"
+            label={t('pricing.eyebrow')}
             title={t('pricing.title')}
-            lede={t('pricing.lede')}
+            intro={t('pricing.lede')}
           />
 
-          <div className="mt-20 grid items-stretch gap-10 lg:grid-cols-3 lg:gap-8">
+          <div className="mt-10 grid items-stretch gap-5 md:mt-12 lg:grid-cols-3">
             {buildPlans.map((plan, i) => (
               <PricingCard
                 key={plan.name}
@@ -72,44 +69,26 @@ export default function HomePage({ params: { locale } }: { params: { locale: str
           </div>
 
           {/* Pricing integrity: the Care Plan is a separate, required charge. */}
-          <p className="mx-auto mt-12 max-w-3xl rounded-2xl border border-brand-navy/10 bg-white px-6 py-5 text-center text-sm font-medium leading-relaxed text-brand-navy/70">
+          <p className="fine mt-8 max-w-3xl">
             {t('pricing.integrityNote')}{' '}
-            <a
-              href="#care"
-              className="font-bold text-brand-tangerine underline-offset-4 hover:underline"
-            >
+            <a href="#care" className="text-link text-on-ink">
               {t('pricing.seeCarePlans')}
             </a>
           </p>
         </div>
       </section>
 
-      {/* ───────────────── 6. CARE PLANS ───────────────── */}
-      <section id="care" className="bg-white py-24 md:py-32 lg:py-40">
-        <div className="container">
-          <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
-            <div className="order-2 mx-auto w-full max-w-md overflow-hidden rounded-2xl shadow-xl lg:order-1 lg:max-w-none">
-              <Image
-                src={photos.about}
-                alt={t('care.imageAlt')}
-                width={1152}
-                height={1728}
-                loading="lazy"
-                sizes="(max-width: 1024px) 90vw, 46vw"
-                className="aspect-[4/5] h-full w-full rounded-2xl object-cover"
-              />
-            </div>
-            <div className="order-1 lg:order-2">
-              <SectionHeading
-                eyebrow={t('care.eyebrow')}
-                title={t('care.title')}
-                lede={t('care.lede')}
-                align="left"
-              />
-            </div>
-          </div>
+      {/* Care Plans */}
+      <section id="care" className="band-paper section" aria-labelledby="care-title">
+        <div className="shell">
+          <SectionHeading
+            id="care-title"
+            label={t('care.eyebrow')}
+            title={t('care.title')}
+            intro={t('care.lede')}
+          />
 
-          <div className="mt-24 grid items-stretch gap-10 lg:grid-cols-3 lg:gap-8">
+          <div className="mt-10 grid items-stretch gap-5 md:mt-12 lg:grid-cols-3">
             {carePlans.map((plan, i) => (
               <CarePlanCard
                 key={plan.name}
@@ -129,26 +108,25 @@ export default function HomePage({ params: { locale } }: { params: { locale: str
             ))}
           </div>
 
-          <p className="mt-12 text-center text-sm font-medium text-brand-navy/55">
-            {t('care.note')}
-          </p>
+          <p className="fine mt-8">{t('care.note')}</p>
         </div>
       </section>
 
-      {/* ───────────────── 7. FAQ ───────────────── */}
-      <section id="faq" className="border-t border-brand-navy/10 bg-brand-bg py-24 md:py-32 lg:py-40">
-        <div className="container">
-          <SectionHeading eyebrow={t('faq.eyebrow')} title={t('faq.title')} lede={t('faq.lede')} />
+      {/* FAQ */}
+      <section id="faq" className="band-cream section" aria-labelledby="faq-title">
+        <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <SectionHeading
+            id="faq-title"
+            label={t('faq.eyebrow')}
+            title={t('faq.title')}
+            intro={t('faq.lede')}
+          />
 
-          <div className="mx-auto mt-20 max-w-3xl">
+          <div>
             <FaqAccordion items={faqs} defaultOpen={0} />
-
-            <p className="mt-10 text-center text-[0.975rem] font-medium text-brand-navy/60">
+            <p className="fine mt-8">
               {t('faq.stillWondering')}{' '}
-              <a
-                href={`mailto:${site.email}`}
-                className="font-bold text-brand-tangerine underline-offset-4 hover:underline"
-              >
+              <a href={`mailto:${site.email}`} className="text-link text-text">
                 {t('faq.emailUs')} {site.email}
               </a>
             </p>

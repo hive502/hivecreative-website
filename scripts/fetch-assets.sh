@@ -19,10 +19,8 @@ mkdir -p public/images
 CDN="https://d8j0ntlcm91z4.cloudfront.net/user_3HEB9Aj6pYwybMvL0c7StZffjFh"
 
 # filename : source URL
-# Only the two generated pieces still in use are fetched. The four photographs live
-# directly in /public and are committed, so they are never downloaded.
+# Only the social share card is still in use.
 ASSETS=(
-  "geo-texture.png|$CDN/hf_20260809_004022_811ba3d7-4291-4e91-ab32-df6979e05ee9.png"
   "geo-social.png|$CDN/hf_20260809_004022_3527910b-1c76-4df9-9f86-7de47666b05d.png"
 )
 

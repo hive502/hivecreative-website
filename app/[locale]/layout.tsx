@@ -63,7 +63,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       images: [src('social')],
     },
-    icons: { icon: '/brand/logo-icon.png', apple: '/brand/logo-icon.png' },
+    icons: { icon: '/brand/logo-mark.svg', apple: '/brand/logo-icon.png' },
   };
 }
 
@@ -86,7 +86,7 @@ export default async function LocaleLayout({
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60]
-                       focus:rounded-lg focus:bg-brand-navy focus:px-4 focus:py-2 focus:text-white"
+                       focus:rounded-sm focus:bg-apricot focus:px-4 focus:py-2 focus:font-bold focus:text-apricot-ink"
           >
             {locale === 'es' ? 'Ir al contenido' : 'Skip to content'}
           </a>

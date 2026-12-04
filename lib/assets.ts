@@ -1,44 +1,14 @@
 /**
  * Central asset registry.
  *
- * BRAND MARKS
- * -----------
- * The logo is drawn as inline SVG by components/Logo.tsx, so no image request is made
- * for it anywhere on the page. The PNGs below survive only as the favicon and
- * apple-touch icon, which have to be real files.
+ * The on-page logo is inline SVG (components/Logo.tsx). public/brand/logo-mark.svg is
+ * the same mark as the favicon; public/brand/logo-icon.png survives only as the
+ * apple-touch icon. Portfolio screenshots are referenced directly by
+ * components/HiveProjectShowcase.tsx.
  *
- * PHOTOGRAPHY AND ARTWORK
- * -----------------------
- * Generated via Higgsfield (Recraft V4.1). The abstract pieces share one prompt suffix,
- * "Modern Geometric Precision", so they read as a set rather than four unrelated
- * pictures: matte 3D geometry, studio lighting, and nothing outside navy, tangerine and
- * off-white.
- *
- * The hero deliberately stays a PHOTOGRAPH of a real person. It is the only human
- * moment on the page, and a small business owner needs to picture themselves in it.
- *
- * scripts/fetch-assets.sh runs as `prebuild` and guarantees every file below exists in
- * public/images before next build, so the static export always self-hosts them.
+ * scripts/fetch-assets.sh runs as `prebuild` and guarantees the social card exists in
+ * public/images before next build, so the static export always self-hosts it.
  */
-
-export const logo = {
-  /** Favicon and apple-touch icon only. The on-page mark is components/Logo.tsx. */
-  icon: '/brand/logo-icon.png',
-} as const;
-
-/**
- * Client-supplied photography, committed straight to /public.
- *
- * All four are portrait 2:3 (1152x1728). Every slot that shows them uses an aspect box
- * with object-cover, so the crop is deliberate and consistent rather than whatever the
- * container happens to be.
- */
-export const photos = {
-  hero: '/hero-desk.jpg',
-  process: '/process-keyboard.jpg',
-  about: '/about-office.jpg',
-  mobile: '/mobile-mockup.jpg',
-} as const;
 
 export const images = {
   /** Social share card. Never rendered on the page itself. */
@@ -46,12 +16,6 @@ export const images = {
     remote:
       'https://d8j0ntlcm91z4.cloudfront.net/user_3HEB9Aj6pYwybMvL0c7StZffjFh/hf_20260809_004022_3527910b-1c76-4df9-9f86-7de47666b05d.png',
     local: '/images/geo-social.png',
-  },
-  /** Near-invisible embossed honeycomb, used at low opacity behind the process band. */
-  texture: {
-    remote:
-      'https://d8j0ntlcm91z4.cloudfront.net/user_3HEB9Aj6pYwybMvL0c7StZffjFh/hf_20260809_004022_811ba3d7-4291-4e91-ab32-df6979e05ee9.png',
-    local: '/images/geo-texture.png',
   },
 } as const;
 
@@ -61,37 +25,6 @@ type ImageSource = 'local' | 'remote';
 const IMAGE_SOURCE = 'local' as ImageSource;
 
 export const src = (key: keyof typeof images) => images[key][IMAGE_SOURCE];
-
-/**
- * Featured case study visual: a composite of the real Osorio desktop and mobile
- * screenshots in device frames, with its own shadows baked in and a transparent
- * background. Rebuild it from the source screenshots rather than editing the composite.
- */
-export const caseStudyImage = {
-  src: '/images/portfolio/osorio-case-study.webp',
-} as const;
-
-export type PortfolioShot = {
-  /** Path under /public/images/portfolio/ */
-  src: string;
-  /** Controls the device frame and card width. */
-  device: 'desktop' | 'mobile';
-};
-
-/**
- * Real client screenshots for the marquee. Captions and alt text are localised, so they
- * live in messages/*.json and are matched to this array BY INDEX. Reorder one and you
- * must reorder the other.
- *
- * These are genuine client work, not decoration. Do not swap them for generated art.
- */
-export const portfolioShots: PortfolioShot[] = [
-  { src: '/images/portfolio/osorio-desktop-hero.webp', device: 'desktop' },
-  { src: '/images/portfolio/osorio-mobile-hero.webp', device: 'mobile' },
-  { src: '/images/portfolio/osorio-desktop-services.webp', device: 'desktop' },
-  { src: '/images/portfolio/osorio-mobile-services.webp', device: 'mobile' },
-  { src: '/images/portfolio/osorio-mobile-advisor.webp', device: 'mobile' },
-];
 
 export const site = {
   name: 'Hive Creative',

@@ -66,52 +66,52 @@ export default function HiveProjectShowcase({ locale }: { locale: 'es' | 'en' })
   return (
     <section className={`band-cream section ${styles.work}`} id="work" aria-labelledby="project-showcase-heading">
       <div className="shell">
-      <h2 id="project-showcase-heading" className="h2">{t.title}</h2>
-      <div className={styles.controls}>
-        <div role="tablist" aria-label={t.tabs} className={styles.tabs}>
-          {projects.map((item, index) => (
-            <button key={item.id} ref={(node) => { tabs.current[index] = node; }}
-              type="button" role="tab" id={`project-tab-${item.id}`} aria-selected={index === current}
-              aria-controls={`project-panel-${item.id}`} tabIndex={index === current ? 0 : -1}
-              onClick={() => setCurrent(index)} onKeyDown={onTabKey}>
-              {item.name}
-            </button>
-          ))}
+        <h2 id="project-showcase-heading" className="h2">{t.title}</h2>
+        <div className={styles.controls}>
+          <div role="tablist" aria-label={t.tabs} className={styles.tabs}>
+            {projects.map((item, index) => (
+              <button key={item.id} ref={(node) => { tabs.current[index] = node; }}
+                type="button" role="tab" id={`project-tab-${item.id}`} aria-selected={index === current}
+                aria-controls={`project-panel-${item.id}`} tabIndex={index === current ? 0 : -1}
+                onClick={() => setCurrent(index)} onKeyDown={onTabKey}>
+                {item.name}
+              </button>
+            ))}
+          </div>
+          <div className={styles.arrows}>
+            <button type="button" aria-label={t.previous} onClick={() => move(-1)}><span aria-hidden="true">‹</span></button>
+            <button type="button" aria-label={t.next} onClick={() => move(1)}><span aria-hidden="true">›</span></button>
+          </div>
         </div>
-        <div className={styles.arrows}>
-          <button type="button" aria-label={t.previous} onClick={() => move(-1)}><span aria-hidden="true">‹</span></button>
-          <button type="button" aria-label={t.next} onClick={() => move(1)}><span aria-hidden="true">›</span></button>
-        </div>
-      </div>
-      {projects.map((item, index) => (
-        <div key={item.id} id={`project-panel-${item.id}`} role="tabpanel" tabIndex={0}
-          aria-labelledby={`project-tab-${item.id}`} hidden={index !== current}>
-          {index === current && (
-            <div className={styles.slide}>
-              <div className={styles.website}>
-                <img src={project.web} alt="" width={800} height={450} loading="lazy" />
-                {project.mobile && <img src={project.mobile} alt="" width={240} height={520} loading="lazy" className={styles.phone} />}
+        {projects.map((item, index) => (
+          <div key={item.id} id={`project-panel-${item.id}`} role="tabpanel" tabIndex={0}
+            aria-labelledby={`project-tab-${item.id}`} hidden={index !== current}>
+            {index === current && (
+              <div className={styles.slide}>
+                <div className={styles.website}>
+                  <img src={project.web} alt="" width={800} height={450} loading="lazy" />
+                  {project.mobile && <img src={project.mobile} alt="" width={240} height={520} loading="lazy" className={styles.phone} />}
+                </div>
+                <div className={styles.details}>
+                  <span>{project[locale].label}</span>
+                  <h3>{project.name}</h3>
+                  <p>{project[locale].description}</p>
+                </div>
               </div>
-              <div className={styles.details}>
-                <span>{project[locale].label}</span>
-                <h3>{project.name}</h3>
-                <p>{project[locale].description}</p>
-              </div>
-            </div>
-          )}
+            )}
+          </div>
+        ))}
+        <div className={styles.app}>
+          <div className={styles.details}>
+            <span>{t.appStatus}</span>
+            <h3>{t.app}</h3>
+            <p>{t.appBody}</p>
+          </div>
+          <div className={styles.phones}>
+            <img src="/images/portfolio/amipaw-app-home.jpg" alt={t.home} width={1206} height={1900} loading="lazy" />
+            <img src="/images/portfolio/amipaw-app-care.jpg" alt={t.care} width={1206} height={1900} loading="lazy" />
+          </div>
         </div>
-      ))}
-      <div className={styles.app}>
-        <div className={styles.details}>
-          <span>{t.appStatus}</span>
-          <h3>{t.app}</h3>
-          <p>{t.appBody}</p>
-        </div>
-        <div className={styles.phones}>
-          <img src="/images/portfolio/amipaw-app-home.jpg" alt={t.home} width={1206} height={1900} loading="lazy" />
-          <img src="/images/portfolio/amipaw-app-care.jpg" alt={t.care} width={1206} height={1900} loading="lazy" />
-        </div>
-      </div>
       </div>
     </section>
   );
