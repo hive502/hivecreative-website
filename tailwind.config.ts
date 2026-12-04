@@ -31,9 +31,11 @@ const config: Config = {
         lg: v('radius-lg'),
       },
       fontFamily: {
-        // Wired to the CSS variable exposed by next/font/google in app/[locale]/layout.tsx
-        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-accent)', 'Georgia', '"Times New Roman"', 'serif'],
+        // Wired to the CSS variables exposed by next/font in app/[locale]/layout.tsx.
+        // sans = headings and UI (display font chosen by NEXT_PUBLIC_FONT);
+        // body = running text (Plus Jakarta Sans).
+        sans: ['var(--font-display)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
     },
   },

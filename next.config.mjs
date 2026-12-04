@@ -1,6 +1,20 @@
+import path from 'node:path';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./i18n.ts');
+
+/**
+ * Display font switch, the ONE place it is decided.
+ * NEXT_PUBLIC_FONT = sora | space-grotesk | geist (default sora; anything else falls back
+ * to sora). The import '@display-font' resolves to lib/fonts/<choice>.ts, so only the
+ * chosen font is compiled, emitted and preloaded.
+ */
+const DISPLAY_FONTS = ['sora', 'space-grotesk', 'geist'];
+const requestedFont = (process.env.NEXT_PUBLIC_FONT || '').trim().toLowerCase();
+const displayFont = DISPLAY_FONTS.includes(requestedFont) ? requestedFont : 'sora';
+if (requestedFont && requestedFont !== displayFont) {
+  console.warn(`NEXT_PUBLIC_FONT="${requestedFont}" is not one of ${DISPLAY_FONTS.join(', ')}; using sora.`);
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -30,6 +44,15 @@ const nextConfig = {
   trailingSlash: true,
 
   typescript: { ignoreBuildErrors: false },
+
+  webpack(config) {
+    config.resolve.alias['@display-font$'] = path.resolve(process.cwd(), 'lib/fonts', `${displayFont}.ts`);
+    // Key the persistent build cache on the font, or a switch would reuse the old one.
+    if (config.cache && typeof config.cache === 'object') {
+      config.cache.version = `${config.cache.version || ''}|font:${displayFont}`;
+    }
+    return config;
+  },
 };
 
 export default withNextIntl(nextConfig);

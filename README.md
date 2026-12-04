@@ -16,7 +16,7 @@ npm run dev      # http://localhost:3000
 hive-creative/
 ├── app/
 │   ├── [locale]/
-│   │   ├── layout.tsx        # Root layout: Nunito, metadata, i18n provider, Navbar + Footer
+│   │   ├── layout.tsx        # Root layout: fonts, metadata, i18n provider, Navbar + Footer
 │   │   └── page.tsx          # Homepage, all content pulled from messages/
 │   └── globals.css           # Tailwind layers + .btn-primary / .btn-secondary / .eyebrow
 ├── messages/
@@ -74,11 +74,23 @@ in `components/Navbar.tsx`.
 a softer slate; the supplied files use a vivid royal blue, and the site follows the
 artwork so the mark never clashes with the headings beside it.
 
-Font: **Nunito** at 400 / 500 / 700 only, loaded through `next/font/google` and exposed
-as `--font-nunito`, mapped onto Tailwind's `font-sans`. 400 is body copy, 500 supporting
-labels, 700 headings and buttons. Nothing uses 600 or 800; if you add `font-semibold` or
-`font-extrabold` the browser synthesises the weight and it looks smeared, so add the
-weight in `app/[locale]/layout.tsx` first.
+### Fonts (switch at build time)
+
+Headings and UI use one display font, picked by `NEXT_PUBLIC_FONT` when you build:
+
+```bash
+npm run build                               # Sora (default)
+NEXT_PUBLIC_FONT=space-grotesk npm run build
+NEXT_PUBLIC_FONT=geist npm run build
+```
+
+Any other value falls back to Sora (with a warning in the build log). The choice is
+made in one place, `next.config.mjs`, which points `@display-font` at
+`lib/fonts/<choice>.ts`, so only that font is bundled. Running text (paragraphs, lists)
+stays in Plus Jakarta Sans. All fonts are variable, include Latin Extended for Spanish
+accents, and are self-hosted from `/_next` by `next/font` (Geist comes from the `geist`
+npm package via `next/font/local`): no font CDN at runtime. Per-font heading tracking
+lives in `app/globals.css` under `html[data-font=...]`.
 
 ## Assets
 

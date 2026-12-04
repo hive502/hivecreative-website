@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
+import { displayFont, displayKey } from '@display-font';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, unstable_setRequestLocale } from 'next-intl/server';
@@ -11,36 +12,19 @@ import { site, src } from '@/lib/assets';
 import { locales, isLocale, type Locale } from '@/i18n';
 
 /**
- * Type pairing: Plus Jakarta Sans + Instrument Serif italic.
+ * Type: one display font for headings and UI, Plus Jakarta Sans for running text.
  *
- * Plus Jakarta Sans is a modern geometric grotesk: crisp at display sizes, calm in body
- * copy, with full Latin Extended so every Spanish accent (á é í ó ú ñ ü ¿ ¡) is drawn
- * by the font, not faked. Instrument Serif italic is the editorial accent for the
- * <em> words in headings and the logo, replacing Georgia.
- *
- * Only the weights in use are loaded; every extra weight is another file on the
- * critical path.
- *   400 body copy
- *   500 supporting labels and captions
- *   700 buttons and card titles
- *   800 display headings (font-extrabold)
- * Nothing uses 600, so font-semibold would be synthesised: add the weight here first.
- * next/font downloads both families at build time and serves them from /_next, so the
- * static export makes no request to Google at runtime.
+ * The display font (Sora, Space Grotesk or Geist) is picked at build time by
+ * NEXT_PUBLIC_FONT, resolved in next.config.mjs to one module in lib/fonts/. Plus
+ * Jakarta Sans stays on paragraphs and list items: calmer than the display faces at
+ * small sizes. Both are variable fonts (one file each), with Latin Extended so every
+ * Spanish accent (á é í ó ú ñ ü ¿ ¡) is drawn by the font. next/font serves them from
+ * /_next, so the static export makes no font request to Google at runtime.
  */
-const sans = Plus_Jakarta_Sans({
+const body = Plus_Jakarta_Sans({
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
-  weight: ['400', '500', '700', '800'],
   variable: '--font-sans',
-});
-
-const serif = Instrument_Serif({
-  subsets: ['latin', 'latin-ext'],
-  display: 'swap',
-  weight: '400',
-  style: 'italic',
-  variable: '--font-accent',
 });
 
 /** Prerender both locales at build time. Required by output: 'export'. */
@@ -93,7 +77,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${sans.variable} ${serif.variable}`}>
+    <html lang={locale} data-font={displayKey} className={`${body.variable} ${displayFont.variable}`}>
       <body className="font-sans">
         <NextIntlClientProvider messages={messages}>
           <a
