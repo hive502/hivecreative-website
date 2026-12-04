@@ -48,6 +48,17 @@
   --shell: min(100% - clamp(2rem, 7vw, 7rem), 76rem);
   --section-y: clamp(3.5rem, 8vw, 7rem);
 
+  /*
+   * Background texture (CSS only, static, no image files).
+   * Grain: a tiny SVG noise tile. Hex: a honeycomb line tile that echoes the hive logo.
+   * Both sit far below the text in opacity, so contrast is unchanged.
+   */
+  --tex-grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tex-grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .1 0 0 0 0 .14 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tex-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98'%3E%3Cpath d='M28 66 0 49.8V17.2L28 1l28 16.2v32.6zM28 66v32' fill='none' stroke='%23efb588' stroke-opacity='.075' stroke-width='1'/%3E%3C/svg%3E");
+  --hairline-apricot: linear-gradient(90deg, transparent, #efb58852 35%, #efb58852 65%, transparent);
+  --glass-edge: inset 0 1px 0 #ffffff12;
+
   /* Type */
   /* --font-sans and --font-accent are set by next/font in app/[locale]/layout.tsx */
   --font-serif: var(--font-accent), Georgia, 'Times New Roman', serif;
@@ -89,17 +100,48 @@
   .section {
     padding-block: var(--section-y);
   }
+  /*
+   * Dark bands: grain, a thin apricot hairline on the top edge, and a faint honeycomb
+   * that only shows in the top right corner and fades into the ink. Sections can add
+   * one soft glow by setting --band-glow (the hero does, behind the demo card).
+   */
   .band-ink {
-    background: var(--ink);
+    --band-glow: linear-gradient(transparent, transparent);
     color: var(--on-ink);
+    background-color: var(--ink);
+    background-image:
+      var(--tex-grain-light),
+      var(--hairline-apricot),
+      var(--band-glow),
+      radial-gradient(ellipse 60% 85% at 92% 0%, transparent 0%, var(--ink) 72%),
+      var(--tex-hex);
+    background-size: 180px 180px, 100% 1px, auto, auto, 56px 98px;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat, repeat;
+    background-position: 0 0, top, 0 0, 0 0, 100% 0;
+  }
+  /*
+   * Light bands: fine grain and a soft shade along the top edge, so each band reads
+   * as a sheet laid over the one above instead of a hard cut.
+   */
+  .band-paper,
+  .band-cream {
+    color: var(--text);
+    background-image:
+      var(--tex-grain-dark),
+      linear-gradient(to bottom, #1019230b, transparent 4.5rem);
+    background-size: 180px 180px, auto;
+    background-repeat: repeat, no-repeat;
   }
   .band-paper {
-    background: var(--paper);
-    color: var(--text);
+    background-color: var(--paper);
   }
   .band-cream {
-    background: var(--cream);
-    color: var(--text);
+    background-color: var(--cream);
+  }
+
+  /* Card on ink: hairline border plus a light top edge, like glass catching light. */
+  .card-glass {
+    box-shadow: var(--glass-edge), 0 1.25rem 3rem -1.5rem #060f1999;
   }
 
   /* Type scale */

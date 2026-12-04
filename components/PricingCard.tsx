@@ -44,7 +44,7 @@ export default function PricingCard({
     <article
       className={[
         'flex h-full flex-col rounded-md border p-6 sm:p-8',
-        featured ? 'border-sand-2 bg-sand-2 text-text' : 'border-line-ink bg-ink-3 text-on-ink',
+        featured ? 'border-sand-2 bg-sand-2 text-text' : 'card-glass border-line-ink bg-ink-3 text-on-ink',
       ].join(' ')}
     >
       <div className="flex min-h-[1.75rem] items-center justify-between gap-3">

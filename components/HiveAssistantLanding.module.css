@@ -1,8 +1,8 @@
 /* All colours, radii and widths come from the tokens in app/globals.css. */
-.hero, .planBand {
-  color: var(--on-ink);
-  background: var(--ink);
-}
+/* Backgrounds for the dark bands come from .band-ink in globals.css. */
+.hero, .planBand { color: var(--on-ink); }
+/* Soft apricot glow behind the demo card (static, no motion). */
+.hero { --band-glow: radial-gradient(ellipse 58% 78% at 72% 50%, #efb58840, transparent 72%); }
 .heroInner, .inner {
   width: var(--shell);
   margin-inline: auto;
@@ -25,11 +25,13 @@
 .lead { color: var(--on-ink-muted); font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.6; max-width: 32rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.65rem; }
 .demo {
-  background: radial-gradient(ellipse at 15% 80%, #253744, var(--ink-2) 65%);
-  border: 1px solid var(--line-ink);
+  background: radial-gradient(ellipse at 15% 80%, #253744d9, #15232fcc 65%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid #4e6171b3;
   border-radius: var(--radius-lg);
   padding: clamp(.8rem, 2.6vw, 1.9rem);
-  box-shadow: 0 1.25rem 3.8rem #060f19a0;
+  box-shadow: var(--glass-edge), 0 1.25rem 3.8rem #060f19a0;
 }
 .demo header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .9rem; }
 .demo header h2 { font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 800; }
@@ -59,7 +61,13 @@
 .cards button { color: var(--apricot); font-size: .89rem; margin-top: .35rem; text-decoration: underline; }
 .cards button[aria-disabled='true'] { opacity: .68; text-decoration: none; }
 .note { color: var(--on-ink-muted); margin-top: .7rem; font-size: .85rem; }
-.paper { color: var(--text); background: var(--paper); }
+.paper {
+  color: var(--text);
+  background-color: var(--paper);
+  background-image: var(--tex-grain-dark), linear-gradient(to bottom, #1019230b, transparent 4.5rem);
+  background-size: 180px 180px, auto;
+  background-repeat: repeat, no-repeat;
+}
 .inner { padding-block: var(--section-y); }
 .inner > h2 { margin-top: .35rem; font-size: clamp(2.1rem, 5vw, 4.3rem); }
 .intro { max-width: 38rem; margin: .8rem 0 2rem; font-size: 1.05rem; line-height: 1.6; color: var(--text-muted); }
@@ -73,7 +81,7 @@
 .paper .label, .process aside .label { color: var(--clay); }
 .process aside h3 { margin-top: .4rem; }
 .inner h3 { font-size: 1.2rem; font-weight: 800; letter-spacing: var(--tracking-title); margin-bottom: .35rem; }
-.plans article { border: 1px solid var(--line-ink); border-radius: var(--radius-md); background: var(--ink-3); padding: clamp(1.25rem, 3vw, 2rem); }
+.plans article { border: 1px solid var(--line-ink); border-radius: var(--radius-md); background: var(--ink-3); padding: clamp(1.25rem, 3vw, 2rem); box-shadow: var(--glass-edge), 0 1.25rem 3rem -1.5rem #060f1999; }
 .plans article + article { background: var(--sand-2); color: var(--text); border-color: var(--sand-2); }
 .plans h3 { font-size: clamp(1.33rem, 3vw, 2.2rem); letter-spacing: var(--tracking-title); }
 .plans dl { display: flex; gap: 1.3rem; margin: 1rem 0; }
@@ -88,6 +96,7 @@
 @keyframes swap { from { opacity: .62; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (max-width: 49rem) {
   .heroInner, .process { grid-template-columns: 1fr; }
+  .hero { --band-glow: radial-gradient(ellipse 90% 38% at 50% 72%, #efb5882e, transparent 70%); }
   .heroInner { padding-block: 2.5rem 3rem; }
 }
 @media (max-width: 36rem) {
