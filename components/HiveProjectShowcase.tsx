@@ -64,8 +64,9 @@ export default function HiveProjectShowcase({ locale }: { locale: 'es' | 'en' })
   }
 
   return (
-    <section className={styles.work} id="work" aria-labelledby="project-showcase-heading">
-      <h2 id="project-showcase-heading">{t.title}</h2>
+    <section className={`band-cream section ${styles.work}`} id="work" aria-labelledby="project-showcase-heading">
+      <div className="shell">
+      <h2 id="project-showcase-heading" className="h2">{t.title}</h2>
       <div className={styles.controls}>
         <div role="tablist" aria-label={t.tabs} className={styles.tabs}>
           {projects.map((item, index) => (
@@ -110,6 +111,7 @@ export default function HiveProjectShowcase({ locale }: { locale: 'es' | 'en' })
           <img src="/images/portfolio/amipaw-app-home.jpg" alt={t.home} width={1206} height={1900} loading="lazy" />
           <img src="/images/portfolio/amipaw-app-care.jpg" alt={t.care} width={1206} height={1900} loading="lazy" />
         </div>
+      </div>
       </div>
     </section>
   );

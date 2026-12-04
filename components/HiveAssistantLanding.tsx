@@ -89,15 +89,15 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
   const issue = scenario === 2;
   return (
     <>
-      <section className={styles.hero} aria-labelledby="hive-hero-title">
+      <section className={`band-ink ${styles.hero}`} aria-labelledby="hive-hero-title">
         <div className={styles.heroInner}>
           <div>
             <p className={styles.label}>{t.eyebrow}</p>
             <h1 id="hive-hero-title">{t.first}<br /><em>{t.second}</em></h1>
             <p className={styles.lead}>{t.lead}</p>
             <div className={styles.actions}>
-              <a className={styles.primary} href="#contact">{t.call}</a>
-              <a className={styles.secondary} href="#demo">{t.demoLink}</a>
+              <a className="btn-primary" href="#contact">{t.call}</a>
+              <a className="btn-secondary" href="#demo">{t.demoLink}</a>
             </div>
           </div>
           <section className={styles.demo} id="demo" aria-labelledby="hive-demo-title">
@@ -140,7 +140,7 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
         </div>
       </section>
 
-      <section className={styles.planBand} id="ai-plans">
+      <section className={`band-ink ${styles.planBand}`} id="ai-plans">
         <div className={styles.inner}>
           <span className={styles.label}>{t.plansLabel}</span>
           <h2>{t.plans}</h2>
@@ -153,7 +153,7 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
                 <div><dt>{t.monthly}</dt><dd>{prices[index].monthly}</dd></div>
               </dl>
               <p><strong>{prices[index].total}</strong> · {t.total}</p>
-              <a className={styles.primary} href="#contact">{t.enquire}</a>
+              <a className={index === 0 ? 'btn-primary' : 'btn-dark'} href="#contact">{t.enquire}</a>
             </article>
           ))}</div>
           <p className={styles.terms}>{t.terms}</p>

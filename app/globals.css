@@ -2,53 +2,224 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Hive Creative design tokens.
+ *
+ * One palette, one type scale, one set of radii for the whole site. Derived from the
+ * bilingual assistant home (ink + warm paper + apricot, Georgia italic accent).
+ * Tailwind colours in tailwind.config.ts and the CSS modules read these variables, so a
+ * change here changes every page.
+ */
+:root {
+  /* Surfaces */
+  --ink: #101923;          /* dark bands: header, hero, plans, footer */
+  --ink-2: #15232f;        /* raised panel on ink */
+  --ink-3: #1b2936;        /* card on ink */
+  --ink-4: #20313e;        /* inner card on ink */
+  --paper: #f4eee5;        /* main light band */
+  --cream: #faf6f0;        /* alternate light band */
+  --sand: #e7d9c7;         /* featured card / aside on paper */
+  --sand-2: #ead7c3;       /* featured plan card */
+
+  /* Lines */
+  --line: #c9bcad;         /* hairlines on paper */
+  --line-ink: #4e6171;     /* hairlines on ink */
+
+  /* Text */
+  --text: #17252d;         /* body on paper */
+  --text-muted: #4f5d64;   /* secondary on paper */
+  --on-ink: #f5eee5;       /* body on ink */
+  --on-ink-muted: #c2cbd0; /* secondary on ink */
+
+  /* Accent (the only colour that gets to stand out) */
+  --apricot: #efb588;
+  --apricot-hover: #ffcba6;
+  --apricot-ink: #22160f;  /* text on apricot */
+  --clay: #734b32;         /* accent text on paper (AA) */
+  --clay-dark: #402a1f;    /* button on sand */
+
+  /* Shape */
+  --radius-sm: 0.36rem;    /* buttons, tabs, chips */
+  --radius-md: 0.6rem;     /* cards */
+  --radius-lg: 0.85rem;    /* large panels */
+
+  /* Layout */
+  --shell: min(100% - clamp(2rem, 7vw, 7rem), 76rem);
+  --section-y: clamp(3.5rem, 8vw, 7rem);
+
+  /* Type */
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --tracking-display: -0.06em;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Offset for the sticky navbar when jumping to #anchors.
-       Must be >= the header's at-rest height (py-6 + h-16 logo ≈ 7rem). */
-    scroll-padding-top: 8rem;
+    /* Offset for the sticky header when jumping to #anchors. */
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-white text-brand-navy antialiased;
+    background: var(--paper);
+    color: var(--text);
+    @apply antialiased;
   }
 
   ::selection {
-    @apply bg-brand-tangerine/20 text-brand-navy;
+    background: var(--apricot);
+    color: var(--apricot-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--apricot);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Primary CTA. Exact brand hex, the only button style that gets to pop. */
+  /* Layout */
+  .shell {
+    width: var(--shell);
+    margin-inline: auto;
+  }
+  .section {
+    padding-block: var(--section-y);
+  }
+  .band-ink {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .band-paper {
+    background: var(--paper);
+    color: var(--text);
+  }
+  .band-cream {
+    background: var(--cream);
+    color: var(--text);
+  }
+
+  /* Type scale */
+  .label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--clay);
+  }
+  .band-ink .label {
+    color: var(--apricot);
+  }
+  .display {
+    font-size: clamp(2.75rem, 6vw, 5.65rem);
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    line-height: 1.015;
+  }
+  .h2 {
+    font-size: clamp(2.1rem, 5vw, 4.3rem);
+    font-weight: 800;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.04;
+  }
+  .display em,
+  .h2 em {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--clay);
+  }
+  .band-ink .display em,
+  .band-ink .h2 em {
+    color: var(--apricot);
+  }
+  .h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .intro {
+    max-width: 38rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .band-ink .intro {
+    color: var(--on-ink-muted);
+  }
+  .fine {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+  .band-ink .fine {
+    color: var(--on-ink-muted);
+  }
+
+  /* Buttons */
+  .btn-primary,
+  .btn-secondary,
+  .btn-dark {
+    display: inline-flex;
+    min-height: 2.8rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.63rem 1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 800;
+    line-height: 1.2;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF8F00] px-7 py-4
-           text-base font-bold text-white shadow-cta transition-all duration-300
-           hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-lg
-           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
-           focus-visible:outline-[#FF8F00] active:translate-y-0;
+    background: var(--apricot);
+    color: var(--apricot-ink);
   }
-
-  /* Secondary CTA — quiet navy outline. */
+  .btn-primary:hover {
+    background: var(--apricot-hover);
+  }
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand-navy/15
-           bg-white px-7 py-4 text-base font-bold text-brand-navy shadow-sm transition-all
-           duration-200 hover:-translate-y-0.5 hover:border-brand-navy/30 hover:shadow-md
-           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
-           focus-visible:outline-brand-navy active:translate-y-0;
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  .btn-secondary:hover {
+    border-color: var(--clay);
+  }
+  .band-ink .btn-secondary {
+    border-color: #77838a;
+    color: var(--on-ink);
+  }
+  .band-ink .btn-secondary:hover {
+    border-color: var(--apricot);
+  }
+  .btn-dark {
+    background: var(--clay-dark);
+    color: #fff8ef;
+  }
+  .btn-dark:hover {
+    background: var(--ink);
   }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full bg-brand-tangerine-tint px-4 py-1.5
-           text-xs font-bold uppercase tracking-[0.14em] text-brand-tangerine-dark;
+  .text-link {
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 0.17rem;
+  }
+  .text-link:hover {
+    color: var(--clay);
+  }
+  .band-ink .text-link:hover {
+    color: var(--apricot);
   }
 
-  .section-title {
-    @apply text-4xl font-extrabold leading-[1.05] tracking-tighter text-[#2B3C5A]
-           sm:text-5xl lg:text-6xl;
-  }
-
-  .section-lede {
-    @apply mx-auto max-w-2xl text-lg leading-relaxed text-slate-600;
+  /* Small tag used for plan badges and status */
+  .tag {
+    display: inline-block;
+    border-radius: var(--radius-sm);
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--apricot);
+    color: var(--apricot-ink);
   }
 }
