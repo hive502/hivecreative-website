@@ -13,6 +13,7 @@ const words = {
     done: 'Revisión simulada. No se ha enviado ningún mensaje.', sentToTeam: 'Derivación simulada. El caso queda con el responsable.',
     sample: 'Ejemplo ficticio. La demo no se conecta a ninguna cuenta.',
     processLabel: 'Cómo trabajamos', process: 'Primero entendemos su negocio.', processIntro: 'Empezamos con un proceso, sus herramientas y las reglas de su equipo.',
+    processArtAlt: 'Ilustración: un mensaje pasa por el asistente de IA y llega a una persona de su equipo, que lo aprueba.',
     steps: [
       ['Llamada de encaje', 'En 20 minutos identificamos una tarea que valga la pena mejorar.'],
       ['Cuestionario a medida', 'Revisamos volumen, canales, idiomas, responsables, excepciones y aprobaciones.'],
@@ -48,6 +49,7 @@ const words = {
     done: 'Review simulated. No message was sent.', sentToTeam: 'Handoff simulated. The case is ready for the person responsible.',
     sample: 'Fictional example. The demo does not connect to an account.',
     processLabel: 'How we work', process: 'First we understand your business.', processIntro: 'We start with one workflow, the tools you use and your team’s rules.',
+    processArtAlt: 'Illustration: a message passes through the AI assistant and reaches a person on your team, who approves it.',
     steps: [
       ['Free introductory call', 'In 20 minutes we identify a task worth improving.'],
       ['Tailored questionnaire', 'We review volume, channels, languages, responsibilities, exceptions and approvals.'],
@@ -82,30 +84,38 @@ const prices = [
 ];
 
 /*
- * Honeycomb network in the hero: cells of the band's hex tile (56 x 98, right-aligned in
- * globals.css) light up one after another, joined by faint lines, like an automation
- * connecting. Pure CSS animation, decorative, hidden from assistive tech, static under
- * reduced motion. Centres follow the tile: (28 + 56i, 33.5 + 98j) and (56i, 82.5 + 98j),
- * counted from the top-right corner of a 560 px wide box.
+ * Hero backdrop (Higgsfield visual A): a still of an apricot-lit honeycomb network, and on
+ * larger screens a short muted loop of the same scene. The video is only attached after
+ * mount when the viewport is wide and the visitor has not asked for reduced motion, so
+ * phones and reduced-motion visitors never download it and keep the still. Decorative,
+ * hidden from assistive tech; an ink overlay keeps the hero text contrast.
  */
-const HEX_R = 32.6;
-const NETWORK: Array<[number, number]> = [
-  [532, 33.5], [504, 82.5], [476, 131.5], [420, 131.5], [392, 82.5], [336, 82.5], [364, 131.5], [448, 180.5], [504, 180.5],
-];
-const hexPath = ([x, y]: [number, number]) =>
-  `M${x} ${y - HEX_R}L${x + 28} ${y - HEX_R / 2}V${y + HEX_R / 2}L${x} ${y + HEX_R}L${x - 28} ${y + HEX_R / 2}V${y - HEX_R / 2}Z`;
+const VIDEO_QUERY = '(min-width: 48rem) and (prefers-reduced-motion: no-preference)';
 
-function HiveNetwork() {
+function HeroBackdrop() {
+  const [motion, setMotion] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(VIDEO_QUERY);
+    const update = () => setMotion(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
   return (
-    <svg className={styles.network} viewBox="0 0 560 240" aria-hidden="true" focusable="false">
-      {NETWORK.slice(1).map(([x, y], i) => (
-        <line key={`l${i}`} x1={NETWORK[i][0]} y1={NETWORK[i][1]} x2={x} y2={y}
-          style={{ animationDelay: `${i * 1.1 + 0.55}s` }} />
-      ))}
-      {NETWORK.map((c, i) => (
-        <path key={`c${i}`} d={hexPath(c)} style={{ animationDelay: `${i * 1.1}s` }} />
-      ))}
-    </svg>
+    <div className={styles.backdrop} aria-hidden="true">
+      <picture>
+        <source type="image/avif" srcSet="/visuals/hero-honeycomb-network-960.avif 960w, /visuals/hero-honeycomb-network-1920.avif 1920w" sizes="100vw" />
+        <source type="image/webp" srcSet="/visuals/hero-honeycomb-network-960.webp 960w, /visuals/hero-honeycomb-network-1920.webp 1920w" sizes="100vw" />
+        <img src="/visuals/hero-honeycomb-network-1920.webp" alt="" width={1920} height={1080} decoding="async" fetchPriority="low" />
+      </picture>
+      {motion && (
+        <video autoPlay muted loop playsInline preload="auto" width={1280} height={720}
+          poster="/visuals/hero-honeycomb-network-1920.webp" tabIndex={-1}>
+          <source src="/visuals/hero-honeycomb-network-loop.webm" type="video/webm" />
+          <source src="/visuals/hero-honeycomb-network-loop.mp4" type="video/mp4" />
+        </video>
+      )}
+    </div>
   );
 }
 
@@ -174,7 +184,7 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
   return (
     <>
       <section className={`band-ink ${styles.hero}`} aria-labelledby="hive-hero-title">
-        <HiveNetwork />
+        <HeroBackdrop />
         <div className={styles.heroInner}>
           <div>
             <p className={styles.label}>{t.eyebrow}</p>
@@ -230,7 +240,16 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
             <div className={styles.steps}>{t.steps.map(([heading, content]) => (
               <article key={heading}><h3>{heading}</h3><p>{content}</p></article>
             ))}</div>
-            <aside><span className={styles.label}>{t.optional}</span><h3>{t.assessment}</h3><p>{t.assessmentBody}</p></aside>
+            <div className={styles.processSide}>
+              <figure className={styles.processArt}>
+                <picture>
+                  <source type="image/avif" srcSet="/visuals/how-we-work-ai-drafts-human-approves-800.avif 800w, /visuals/how-we-work-ai-drafts-human-approves-1600.avif 1600w" sizes="(max-width: 49rem) 92vw, 30vw" />
+                  <source type="image/webp" srcSet="/visuals/how-we-work-ai-drafts-human-approves-800.webp 800w, /visuals/how-we-work-ai-drafts-human-approves-1600.webp 1600w" sizes="(max-width: 49rem) 92vw, 30vw" />
+                  <img src="/visuals/how-we-work-ai-drafts-human-approves-1600.webp" alt={t.processArtAlt} width={1600} height={1067} loading="lazy" decoding="async" />
+                </picture>
+              </figure>
+              <aside><span className={styles.label}>{t.optional}</span><h3>{t.assessment}</h3><p>{t.assessmentBody}</p></aside>
+            </div>
           </div>
         </div>
       </section>
