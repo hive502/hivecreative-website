@@ -32,7 +32,7 @@ export default function Footer() {
             <ArrowRight className="h-4 w-4" aria-hidden />
           </a>
           <a
-            href="#pricing"
+            href="#ai-plans"
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2
                        border-white/25 px-7 py-4 text-base font-bold text-white transition-all
                        duration-200 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/5

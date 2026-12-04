@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "Hive Creative, Websites for Small Businesses Without the Tech Headaches",
-    "description": "Done-for-you websites for small businesses and sole traders. Transparent upfront pricing from $499, plus a monthly Care Plan so you never have to worry about maintenance, hosting, or updates.",
-    "ogTitle": "A Professional Website That Brings You Customers, Without the Tech Headaches",
-    "ogDescription": "Transparent website packages from $499, with a separate monthly Care Plan that keeps your site secure and up to date."
+    "title": "Hive Creative | AI assistants, websites and apps",
+    "description": "AI assistants with human review, website design and iPhone and Android app development.",
+    "ogTitle": "Hive Creative | AI assistants, websites and apps",
+    "ogDescription": "AI assistants with human review, websites and apps for small businesses."
   },
   "nav": {
     "home": "Home",
@@ -257,16 +257,16 @@
     ]
   },
   "footer": {
-    "ctaTitle": "Ready for a website that actually works for your business?",
-    "ctaBody": "No tech stress. No disappearing freelancers. Just a professional site that brings you customers.",
-    "ctaPrimary": "Get Started Today",
-    "ctaSecondary": "See Our Packages",
+    "ctaTitle": "Which task takes up the most time?",
+    "ctaBody": "Tell us how you do it today. In a free 20-minute call we’ll see whether an assistant, a website or an app could help.",
+    "ctaPrimary": "Email to arrange a call",
+    "ctaSecondary": "View AI plans",
     "subtext": "Simple, transparent pricing for small businesses.",
-    "blurb": "Done-for-you websites for small businesses and sole traders, built properly and looked after every single month.",
+    "blurb": "AI assistants, websites and apps for small businesses.",
     "explore": "Explore",
     "getInTouch": "Get in touch",
     "rights": "All rights reserved.",
-    "tagline": "Websites without the tech headaches."
+    "tagline": "Design and technology for small businesses."
   },
   "mobile": {
     "eyebrow": "Built for phones",

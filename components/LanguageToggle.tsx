@@ -39,7 +39,7 @@ export default function LanguageToggle({ className = '' }: { className?: string 
       role="group"
       aria-label={t('label')}
     >
-      <Globe className="ml-1.5 h-3.5 w-3.5 shrink-0 text-brand-navy/45" aria-hidden />
+      <Globe className="ml-1.5 hidden h-3.5 w-3.5 shrink-0 sm:block text-brand-navy/45" aria-hidden />
       {locales.map((locale) => {
         const isActive = locale === active;
         return (
@@ -52,7 +52,7 @@ export default function LanguageToggle({ className = '' }: { className?: string 
                in app/[locale]/layout.tsx, which is what crawlers read anyway. */
             aria-current={isActive ? 'true' : undefined}
             className={[
-              'rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wide transition-colors',
+              'rounded-full px-2 py-1 sm:px-2.5 text-xs font-bold uppercase tracking-wide transition-colors',
               isActive
                 ? 'bg-brand-navy text-white'
                 : 'text-brand-navy/60 hover:bg-brand-navy-tint hover:text-brand-navy',

@@ -39,6 +39,7 @@ export default function Navbar() {
   // Section anchors stay relative so they work on whichever locale page is rendered.
   const links = [
     { label: t('home'), href: `/${locale}/` },
+    { label: locale === 'es' ? 'Planes de IA' : 'AI plans', href: '#ai-plans' },
     { label: t('pricing'), href: '#pricing' },
     { label: t('work'), href: '#work' },
     { label: t('contact'), href: '#contact' },
@@ -53,18 +54,19 @@ export default function Navbar() {
       }`}
     >
       <nav
-        className={`container flex items-center justify-between gap-6 transition-all duration-300 ${
+        className={`container flex items-center justify-between gap-2 sm:gap-6 transition-all duration-300 ${
           scrolled ? 'py-3' : 'py-6'
         }`}
       >
         <Link href={`/${locale}/`} className="flex shrink-0 items-center" aria-label={t('homeAria')}>
           <Logo
             title=""
-            iconClassName={`w-auto transition-all duration-300 ${
-              scrolled ? 'h-10 sm:h-11' : 'h-12 sm:h-16'
+            className="!gap-1.5 sm:!gap-3"
+            iconClassName={`shrink-0 transition-all duration-300 ${
+              scrolled ? 'h-8 w-8 sm:h-11 sm:w-11' : 'h-9 w-9 sm:h-16 sm:w-16'
             }`}
             textClassName={`transition-all duration-300 ${
-              scrolled ? 'text-2xl sm:text-[1.6rem]' : 'text-2xl sm:text-4xl'
+              scrolled ? 'text-base sm:text-[1.6rem]' : 'text-lg sm:text-4xl'
             }`}
           />
         </Link>
@@ -88,12 +90,12 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageToggle />
           <Link
-            href="#pricing"
+            href="#contact"
             className={`btn-primary transition-all duration-300 ${
               scrolled ? 'px-6 py-3 text-[0.95rem]' : 'px-7 py-3.5 text-base'
             }`}
           >
-            {t('cta')}
+            {locale === 'es' ? 'Solicitar llamada' : 'Request a call'}
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
@@ -132,8 +134,8 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <Link href="#pricing" onClick={() => setOpen(false)} className="btn-primary mt-4 w-full">
-            {t('cta')}
+          <Link href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-4 w-full">
+            {locale === 'es' ? 'Solicitar llamada' : 'Request a call'}
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>

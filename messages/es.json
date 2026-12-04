@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "Hive Creative, sitios web para pequeños negocios sin complicaciones técnicas",
-    "description": "Sitios web hechos por nosotros para pequeños negocios y trabajadores independientes. Precio inicial transparente desde $499, más un Plan de Cuidado mensual para que nunca tenga que preocuparse por el mantenimiento, el alojamiento ni las actualizaciones.",
-    "ogTitle": "Un sitio web profesional que le trae clientes, sin complicaciones técnicas",
-    "ogDescription": "Paquetes de sitios web desde $499, con un Plan de Cuidado mensual aparte que mantiene su sitio seguro y actualizado."
+    "title": "Hive Creative | Asistentes de IA, diseño web y apps",
+    "description": "Asistentes de IA con revisión humana, diseño de sitios web y desarrollo de apps para iPhone y Android.",
+    "ogTitle": "Hive Creative | Asistentes de IA, diseño web y apps",
+    "ogDescription": "Asistentes de IA con revisión humana, sitios web y apps para pequeñas empresas."
   },
   "nav": {
     "home": "Inicio",
@@ -257,16 +257,16 @@
     ]
   },
   "footer": {
-    "ctaTitle": "¿Listo para un sitio web que de verdad trabaje para su negocio?",
-    "ctaBody": "Sin estrés técnico. Sin gente que desaparece. Solo un sitio profesional que le trae clientes.",
-    "ctaPrimary": "Comenzar hoy",
-    "ctaSecondary": "Ver nuestros paquetes",
+    "ctaTitle": "¿Qué tarea le quita más tiempo?",
+    "ctaBody": "Cuéntenos cómo la hace hoy. En una llamada gratuita de 20 minutos vemos si un asistente, un sitio web o una app pueden ayudar.",
+    "ctaPrimary": "Escribir para agendar",
+    "ctaSecondary": "Ver planes de IA",
     "subtext": "Precios simples y transparentes para pequeños negocios.",
-    "blurb": "Sitios web hechos por nosotros para pequeños negocios y trabajadores independientes, bien construidos y cuidados todos los meses.",
+    "blurb": "Asistentes de IA, sitios web y apps para pequeñas empresas.",
     "explore": "Explorar",
     "getInTouch": "Contáctenos",
     "rights": "Todos los derechos reservados.",
-    "tagline": "Sitios web sin complicaciones técnicas."
+    "tagline": "Diseño y tecnología para pequeñas empresas."
   },
   "mobile": {
     "eyebrow": "Pensado para el celular",
