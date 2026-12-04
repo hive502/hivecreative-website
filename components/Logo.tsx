@@ -4,8 +4,9 @@
  *
  * Geometry
  * --------
- * Fourteen pointy-top hexagons in a 2-3-4-3-2 rosette: 13 white, plus one brand-blue
- * accent in the lower-middle row. Positions are derived from the hex grid rather than
+ * Fourteen pointy-top hexagons in a 2-3-4-3-2 rosette cut out of an apricot disc:
+ * 13 ink cells, plus one paper accent in the lower-middle row. Same geometry as the
+ * original mark, recoloured to the site palette (see the tokens in app/globals.css). Positions are derived from the hex grid rather than
  * hand-placed, so the cluster stays perfectly symmetrical:
  *
  *   horizontal step = R x sqrt(3)      (R = circumradius of one hexagon)
@@ -55,7 +56,7 @@ type LogoProps = {
   iconClassName?: string;
   /** Size the wordmark here, e.g. "text-3xl". */
   textClassName?: string;
-  /** Drop the wordmark and render the circular mark alone (footer, favicon, avatar). */
+  /** Drop the wordmark and render the circular mark alone (favicon, avatar). */
   iconOnly?: boolean;
   /** Accessible name. Set to "" when a nearby link already names the brand. */
   title?: string;
@@ -79,21 +80,22 @@ export default function Logo({
         focusable="false"
       >
         {title && <title>{title}</title>}
-        <circle cx={CENTER} cy={CENTER} r="46" fill="#FF8F00" />
+        <circle cx={CENTER} cy={CENTER} r="46" fill="var(--apricot)" />
         {CELLS.map((c) => (
           <polygon
             key={`${c.row}-${c.col}`}
             points={hexPoints(c.x, c.y, R * GAP)}
-            fill={c.accent ? '#2B3C5A' : '#FFFFFF'}
+            fill={c.accent ? 'var(--on-ink)' : 'var(--ink)'}
           />
         ))}
       </svg>
 
       {!iconOnly && (
         <span
-          className={`whitespace-nowrap lowercase leading-none tracking-tight text-brand-navy ${textClassName}`}
+          className={`whitespace-nowrap lowercase leading-none tracking-tight ${textClassName}`}
         >
-          <span className="font-bold">hive</span> <span className="font-normal">creative</span>
+          <span className="font-extrabold">hive</span>{' '}
+          <em className="font-serif font-normal text-apricot">creative</em>
         </span>
       )}
     </span>

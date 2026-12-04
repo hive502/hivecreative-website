@@ -7,14 +7,16 @@
   },
   "nav": {
     "home": "Inicio",
-    "pricing": "Precios",
+    "pricing": "Sitios web",
     "work": "Nuestro trabajo",
     "contact": "Contacto",
-    "cta": "Ver nuestros paquetes",
+    "cta": "Solicitar llamada",
     "homeAria": "Inicio de Hive Creative",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "footerNav": "Pie de página"
+    "footerNav": "Pie de página",
+    "aiPlans": "Planes de IA",
+    "faq": "Preguntas"
   },
   "language": {
     "label": "Idioma",
@@ -22,122 +24,9 @@
     "es": "Español",
     "switchTo": "Cambiar a inglés"
   },
-  "hero": {
-    "eyebrow": "Sitios web para pequeños negocios",
-    "titleStart": "Un sitio web profesional que",
-    "titleHighlight": "le trae clientes",
-    "titleEnd": "sin complicaciones técnicas.",
-    "sub": "Usted se concentra en su negocio. Nosotros creamos un sitio web atractivo que ayuda a que lo encuentren, y nos encargamos de todo el mantenimiento para que nunca tenga que preocuparse de que algo falle.",
-    "ctaPrimary": "Ver nuestros paquetes",
-    "ctaSecondary": "Cómo funciona",
-    "subtext": "Precios simples y transparentes para pequeños negocios.",
-    "trust1": "Publicado en 2 o 3 semanas",
-    "trust2": "Plan de Cuidado desde $69/mes",
-    "trust3": "Creado para que lo encuentren",
-    "chipValue": "$499",
-    "chipLabel": "sitios desde",
-    "imageAlt": "Una computadora portátil, una libreta y un café ordenados sobre un escritorio azul marino"
-  },
-  "agitator": {
-    "eyebrow": "¿Le suena familiar?",
-    "titleStart": "Seamos honestos: crear un sitio web no debería sentirse como",
-    "titleHighlight": "un segundo trabajo de tiempo completo.",
-    "lede": "La mayoría de los dueños de pequeños negocios con los que hablamos enfrentan uno de estos tres problemas:",
-    "points": [
-      {
-        "title": "El desastre de hacerlo solo",
-        "body": "Intentó crearlo usted mismo, pero no termina de verse bien."
-      },
-      {
-        "title": "El que desaparece",
-        "body": "Contrató a alguien barato y ahora no responde sus correos."
-      },
-      {
-        "title": "El pueblo fantasma digital",
-        "body": "Tiene un sitio web, pero no le trae clientes."
-      }
-    ],
-    "turnTitle": "No tiene por qué ser así.",
-    "turnBody": "Le damos un servicio completo y un socio a largo plazo con el que realmente puede comunicarse."
-  },
-  "process": {
-    "eyebrow": "El proceso Hive",
-    "title": "Cómo funciona: estar en línea es fácil.",
-    "lede": "Tres pasos, sin tecnicismos y sin tareas para usted más allá de su logo y algunos detalles.",
-    "cta": "Comenzar con el paso 1",
-    "stepLabel": "Paso",
-    "steps": [
-      {
-        "step": "01",
-        "title": "Elija su paquete",
-        "body": "Escoja uno de nuestros paquetes con precio claro desde $499. Sin costos ocultos y sin sorpresas."
-      },
-      {
-        "step": "02",
-        "title": "Lo creamos",
-        "body": "Envíenos su logo y algunos detalles. Diseñamos un sitio moderno y adaptado a celulares, hecho a la medida de su marca."
-      },
-      {
-        "step": "03",
-        "title": "Lo mantenemos",
-        "body": "Una vez publicado, usted queda tranquilo. Elija el Plan de Cuidado mensual que se ajuste a su negocio, desde $69 al mes, y nosotros nos encargamos del alojamiento premium, las actualizaciones de seguridad y las copias de seguridad diarias."
-      }
-    ],
-    "imageAlt": "Manos escribiendo en un teclado junto a una libreta azul marino y un bolígrafo naranja"
-  },
-  "portfolio": {
-    "eyebrow": "Trabajos recientes",
-    "title": "Sitios reales, creados para negocios reales.",
-    "lede": "Todos empezaron igual que empezaría el suyo: un logo, algunos detalles y una conversación.",
-    "shots": [
-      {
-        "label": "Osorio Insurance & Business",
-        "alt": "Página principal de Osorio Insurance and Business, con el titular \"We protect what matters most\" y botones de consulta y llamada"
-      },
-      {
-        "label": "Celular, inicio",
-        "alt": "La página principal de Osorio Insurance and Business en un celular"
-      },
-      {
-        "label": "Dos servicios, un sitio",
-        "alt": "Dos tarjetas de servicio lado a lado, una de seguros y otra de impuestos y servicios empresariales"
-      },
-      {
-        "label": "Celular, servicios",
-        "alt": "La tarjeta del servicio de seguros en un celular"
-      },
-      {
-        "label": "Celular, nosotros",
-        "alt": "Una sección que presenta al fundador, en un celular"
-      }
-    ]
-  },
-  "caseStudy": {
-    "eyebrow": "Trabajo destacado",
-    "title": "Vea lo que puede lograr un buen sitio web.",
-    "client": "Osorio Insurance & Business",
-    "paragraph1": "llegó con un reto poco común: dos empresas legalmente separadas, una de seguros y otra de impuestos y servicios empresariales, que debían convivir en un mismo sitio sin confundir a los clientes ni mezclar la línea legal entre ambas.",
-    "paragraph2": "Creamos un sitio bilingüe que abre en inglés o español, separa los dos negocios en caminos claros lado a lado y muestra el texto de cumplimiento que cada uno necesita. El teléfono queda siempre a un toque de distancia, porque en su negocio la llamada es la conversión.",
-    "stats": [
-      {
-        "value": "EN / ES",
-        "label": "Creado en ambos idiomas"
-      },
-      {
-        "value": "Dos",
-        "label": "Negocios, un solo sitio claro"
-      },
-      {
-        "value": "Un toque",
-        "label": "Para llamar desde cualquier página"
-      }
-    ],
-    "cta": "Quiero un sitio así",
-    "imageAlt": "El sitio de Osorio Insurance and Business en una computadora portátil y un celular"
-  },
   "pricing": {
     "eyebrow": "Creación de sitios web",
-    "title": "Precios transparentes para pequeños negocios.",
+    "title": "Precios claros para sitios web de pequeños negocios.",
     "lede": "Un solo precio inicial para su sitio. Sin cobro por hora, sin cambios de alcance y sin facturas sorpresa.",
     "priceSuffix": "pago único",
     "cardFootnote": "Plan de Cuidado aparte, desde $69/mes",
@@ -170,7 +59,7 @@
       },
       {
         "name": "Growth",
-        "price": "$1399",
+        "price": "$1,399",
         "tagline": "Para negocios establecidos listos para crecer.",
         "features": [
           "Hasta 12 páginas",
@@ -233,7 +122,7 @@
         ]
       }
     ],
-    "imageAlt": "Una oficina luminosa y tranquila con un sofá azul marino y un libro naranja"
+    "imageAlt": "Una oficina luminosa y tranquila con un sofá y un libro"
   },
   "faq": {
     "eyebrow": "Buenas preguntas",
@@ -261,18 +150,10 @@
     "ctaBody": "Cuéntenos cómo la hace hoy. En una llamada gratuita de 20 minutos vemos si un asistente, un sitio web o una app pueden ayudar.",
     "ctaPrimary": "Escribir para agendar",
     "ctaSecondary": "Ver planes de IA",
-    "subtext": "Precios simples y transparentes para pequeños negocios.",
     "blurb": "Asistentes de IA, sitios web y apps para pequeñas empresas.",
     "explore": "Explorar",
     "getInTouch": "Contáctenos",
     "rights": "Todos los derechos reservados.",
     "tagline": "Diseño y tecnología para pequeñas empresas."
-  },
-  "mobile": {
-    "eyebrow": "Pensado para el celular",
-    "title": "La mayoría de sus clientes lo encontrarán desde el celular.",
-    "lede": "Todos los sitios que creamos se diseñan primero para la pantalla pequeña y luego se adaptan a la grande. No al revés, que es como los sitios terminan siendo ilegibles justo donde más se usan.",
-    "imageAlt": "Un panel de aplicación móvil mostrado en un celular",
-    "cta": "Ver los paquetes"
   }
 }

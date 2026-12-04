@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { Globe } from 'lucide-react';
 import { locales, type Locale } from '@/i18n';
 
 /**
@@ -35,11 +34,10 @@ export default function LanguageToggle({ className = '' }: { className?: string 
 
   return (
     <div
-      className={`inline-flex items-center gap-1 rounded-full border border-brand-navy/15 bg-white p-1 ${className}`}
+      className={`inline-flex items-center gap-0.5 rounded-sm border border-line-ink p-0.5 ${className}`}
       role="group"
       aria-label={t('label')}
     >
-      <Globe className="ml-1.5 hidden h-3.5 w-3.5 shrink-0 sm:block text-brand-navy/45" aria-hidden />
       {locales.map((locale) => {
         const isActive = locale === active;
         return (
@@ -52,10 +50,10 @@ export default function LanguageToggle({ className = '' }: { className?: string 
                in app/[locale]/layout.tsx, which is what crawlers read anyway. */
             aria-current={isActive ? 'true' : undefined}
             className={[
-              'rounded-full px-2 py-1 sm:px-2.5 text-xs font-bold uppercase tracking-wide transition-colors',
+              'rounded-[0.25rem] px-2.5 py-1.5 text-xs font-extrabold uppercase tracking-wider transition-colors',
               isActive
-                ? 'bg-brand-navy text-white'
-                : 'text-brand-navy/60 hover:bg-brand-navy-tint hover:text-brand-navy',
+                ? 'bg-apricot text-apricot-ink'
+                : 'text-on-ink-muted hover:text-apricot',
             ].join(' ')}
           >
             {locale}
