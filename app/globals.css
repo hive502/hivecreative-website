@@ -325,3 +325,26 @@ html[data-font='geist'] {
     color: var(--apricot-ink);
   }
 }
+
+/*
+ * Scroll reveal (components/ScrollReveal.tsx). Only elements the script marked as
+ * pending start faded; transform + opacity only, so no layout shift. Reduced motion,
+ * no JS or print: always visible.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  }
+  [data-reveal='pending'] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+@media print {
+  [data-reveal='pending'] {
+    opacity: 1;
+    transform: none;
+  }
+}

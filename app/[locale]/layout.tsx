@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import { displayFont, displayKey } from '@display-font';
 import { notFound } from 'next/navigation';
+import ScrollReveal from '@/components/ScrollReveal';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 
@@ -90,6 +91,7 @@ export default async function LocaleLayout({
           <Navbar />
           <main id="main">{children}</main>
           <Footer />
+          <ScrollReveal />
         </NextIntlClientProvider>
       </body>
     </html>
