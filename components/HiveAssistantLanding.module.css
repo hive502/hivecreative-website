@@ -57,7 +57,7 @@
 }
 /* Staggered fade-up reveal. Keep the headline opaque for its first paint. */
 .heroInner .label, .line, .lead, .actions, .demo {
-  animation: heroRise 520ms var(--ease-out, cubic-bezier(.23, 1, .32, 1)) both;
+  animation: heroRise 520ms var(--ease-out, cubic-bezier(.23, 1, .32, 1)) backwards;
 }
 .heroInner .label, .lead, .actions, .demo { animation-name: heroFadeUp; }
 .line { animation-delay: 60ms; }
@@ -200,7 +200,7 @@
   .steps, .plans, .services { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .heroInner .label, .lead, .actions, .demo { animation: heroFade 200ms ease both; }
+  .heroInner .label, .lead, .actions, .demo { animation: heroFade 200ms ease backwards; }
   .line, .line + .line { animation: none; }
   .flow::before, .cards, .cards article { animation: none; }
   .cards article::after { transition: none; }
