@@ -55,6 +55,32 @@
   padding: clamp(.8rem, 2.6vw, 1.9rem);
   box-shadow: var(--glass-edge), 0 1.25rem 3.8rem #060f19a0;
 }
+/* Staggered fade-up reveal. Keep the headline opaque for its first paint. */
+.heroInner .label, .line, .lead, .actions, .demo {
+  animation: heroRise 520ms var(--ease-out, cubic-bezier(.23, 1, .32, 1)) both;
+}
+.heroInner .label, .lead, .actions, .demo { animation-name: heroFadeUp; }
+.line { animation-delay: 60ms; }
+.line + .line { animation-delay: 140ms; }
+.lead { animation-delay: 220ms; }
+.actions { animation-delay: 280ms; }
+.demo {
+  --entrance-scale: .97;
+  animation-delay: 320ms;
+  transform-origin: center left;
+}
+@keyframes heroRise {
+  from { transform: translateY(12px); }
+  to { transform: none; }
+}
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(12px) scale(var(--entrance-scale, 1)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes heroFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .demo header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .9rem; }
 .demo header h2 { font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 800; }
 .demo header span { color: var(--apricot); border: 1px solid #8f735f; padding: .26rem .46rem; border-radius: var(--radius-sm); font-size: .8rem; }
@@ -174,6 +200,8 @@
   .steps, .plans, .services { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .heroInner .label, .lead, .actions, .demo { animation: heroFade 200ms ease both; }
+  .line, .line + .line { animation: none; }
   .flow::before, .cards, .cards article { animation: none; }
   .cards article::after { transition: none; }
 }

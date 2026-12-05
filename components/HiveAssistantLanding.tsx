@@ -124,6 +124,7 @@ function HeroBackdrop() {
 }
 
 /** Demo autoplay timing: each stage of the flow, then a longer hold before the next case. */
+const FIRST_STEP_MS = 900;
 const STEP_MS = 1900;
 const HOLD_MS = 3200;
 
@@ -133,7 +134,7 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
   // Autoplay: off until mounted (server HTML shows the whole flow), never for reduced
   // motion, and off for good once the visitor picks a tab or presses the action.
   const [auto, setAuto] = useState(false);
-  const [stage, setStage] = useState(0);
+  const [stage, setStage] = useState(-1);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -143,6 +144,7 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
   const selected = t.cases[scenario];
   const issue = scenario === 2;
   const playing = auto && !hovered && !focused && visible;
+  const autoplayStarted = auto && stage >= 0;
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -172,7 +174,7 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
     const id = window.setTimeout(() => {
       if (stage < 2) setStage(stage + 1);
       else { setStage(0); setScenario((scenario + 1) % t.cases.length); }
-    }, stage < 2 ? STEP_MS : HOLD_MS);
+    }, stage < 0 ? FIRST_STEP_MS : stage < 2 ? STEP_MS : HOLD_MS);
     return () => window.clearTimeout(id);
   }, [playing, stage, scenario, t.cases.length]);
 
@@ -217,10 +219,10 @@ export default function HiveAssistantLanding({ locale }: { locale: 'es' | 'en' }
               ))}
             </div>
             <div className={styles.flow} role="tabpanel" id="hive-demo-panel" aria-labelledby={`hive-demo-tab-${scenario}`}>
-              <div className={styles.cards} key={scenario} data-auto={auto || undefined} data-stage={stage}>
-                <article data-on={!auto || stage === 0}><h3>{t.received}</h3><p>{selected[1]}</p></article>
-                <article data-on={!auto || stage === 1}><h3>{t.draft}</h3><span>{selected[2]}</span><p>{selected[3]}</p></article>
-                <article data-on={!auto || stage === 2}>
+              <div className={styles.cards} key={scenario} data-auto={autoplayStarted || undefined} data-stage={stage}>
+                <article data-on={!autoplayStarted || stage === 0}><h3>{t.received}</h3><p>{selected[1]}</p></article>
+                <article data-on={!autoplayStarted || stage === 1}><h3>{t.draft}</h3><span>{selected[2]}</span><p>{selected[3]}</p></article>
+                <article data-on={!autoplayStarted || stage === 2}>
                   <h3>{t.review}</h3>
                   <p>{reviewed ? (issue ? t.sentToTeam : t.done) : selected[4]}</p>
                   <button type="button" aria-disabled={reviewed} onClick={() => { setAuto(false); setReviewed(true); }}>
